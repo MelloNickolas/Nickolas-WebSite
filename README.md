@@ -19,7 +19,7 @@ O site abre em `http://localhost:5173`.
 
 ```
 src/
-├── assets/images/hero/   # fundo e recorte da foto do hero (parallax)
+├── assets/images/hero/   # fotos do hero: desktop (fundo + recorte do parallax), tablet, mobile e small
 ├── components/
 │   ├── Hero/             # primeira tela: menu, nome, botões e foto
 │   └── Loader/           # tela de carregamento

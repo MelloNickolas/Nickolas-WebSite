@@ -1,8 +1,7 @@
-import { useRef } from 'react'
-import fotoFundo from '../../assets/images/hero/nickolas-fundo.webp'
-import fotoRecorte from '../../assets/images/hero/nickolas-recorte.webp'
+import { useEffect, useRef, useState } from 'react'
 import { useParallax } from '../../hooks/useParallax'
 import styles from './Hero.module.css'
+import { fotos, imagemVazia, telas } from './imagens'
 
 const links = [
   { href: '#sobre', texto: 'Sobre' },
@@ -17,28 +16,52 @@ type Props = {
 
 function Hero({ animar }: Props) {
   const heroRef = useRef<HTMLElement>(null)
+  const [menuAberto, setMenuAberto] = useState(false)
   useParallax(heroRef)
+
+  // Menu do celular aberto: trava a rolagem e fecha com Esc.
+  useEffect(() => {
+    if (!menuAberto) return
+    const fecharComEsc = (evento: KeyboardEvent) => {
+      if (evento.key === 'Escape') setMenuAberto(false)
+    }
+    document.documentElement.style.overflow = 'hidden'
+    window.addEventListener('keydown', fecharComEsc)
+    return () => {
+      document.documentElement.style.overflow = ''
+      window.removeEventListener('keydown', fecharComEsc)
+    }
+  }, [menuAberto])
 
   return (
     <header ref={heroRef} className={`${styles.hero} ${animar ? styles.animar : ''}`} id="topo">
-      {/* Parallax em 2 camadas: o fundo (sem a pessoa) mexe pouco e o recorte mexe mais, o que dá profundidade.
-          As duas são <img> (e não background) para o navegador baixar cedo. */}
-      <img
-        className={`${styles.foto} ${styles.fundo}`}
-        src={fotoFundo}
-        alt=""
-        fetchPriority="high"
-        width={2560}
-        height={1429}
-      />
-      <img
-        className={`${styles.foto} ${styles.pessoa}`}
-        src={fotoRecorte}
-        alt="Nickolas Mello"
-        fetchPriority="high"
-        width={2560}
-        height={1429}
-      />
+      {/* Camada 1: acima de 767px é o fundo sem a pessoa; no celular é a foto inteira.
+          <img> (e não background) para o navegador baixar cedo. */}
+      <picture>
+        <source media={telas.small} srcSet={fotos.small} width={900} height={1113} />
+        <source media={telas.mobile} srcSet={fotos.mobile} width={1200} height={1072} />
+        <img
+          className={`${styles.foto} ${styles.fundo}`}
+          src={fotos.desktopFundo}
+          alt="Nickolas Mello"
+          fetchPriority="high"
+          width={2560}
+          height={1429}
+        />
+      </picture>
+
+      {/* Camada 2 (fora do celular): o recorte, que se mexe mais que o fundo no parallax. */}
+      <picture>
+        <source media={telas.mobile} srcSet={imagemVazia} />
+        <img
+          className={`${styles.foto} ${styles.pessoa}`}
+          src={fotos.desktopRecorte}
+          alt=""
+          fetchPriority="high"
+          width={2560}
+          height={1429}
+        />
+      </picture>
       <div className={styles.camada} aria-hidden="true" />
 
       {/* A foto ocupa a tela toda; o conteúdo fica limitado a 1400px e centralizado. */}
@@ -55,16 +78,31 @@ function Hero({ animar }: Props) {
             </button>
           </div>
 
-          <ul className={styles.links}>
+          {/* Botão do menu: só aparece no celular. */}
+          <button
+            type="button"
+            className={`${styles.botaoMenu} ${menuAberto ? styles.botaoMenuAberto : ''}`}
+            aria-expanded={menuAberto}
+            aria-controls="menu-principal"
+            aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+            onClick={() => setMenuAberto((aberto) => !aberto)}
+          >
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+          </button>
+
+          <ul id="menu-principal" className={`${styles.links} ${menuAberto ? styles.linksAbertos : ''}`}>
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href}>{link.texto}</a>
+                <a href={link.href} onClick={() => setMenuAberto(false)}>
+                  {link.texto}
+                </a>
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* Esquerda e direita na mesma linha, centralizadas na altura da tela. */}
+        {/* Esquerda e direita na mesma linha. No celular: nome em cima, o resto embaixo. */}
         <div className={styles.corpo}>
           <div className={styles.conteudo}>
             <p className={styles.saudacao}>Olá, eu sou</p>

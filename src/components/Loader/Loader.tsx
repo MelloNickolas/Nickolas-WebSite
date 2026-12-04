@@ -1,6 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import fotoFundo from '../../assets/images/hero/nickolas-fundo.webp'
-import fotoRecorte from '../../assets/images/hero/nickolas-recorte.webp'
+import { fotosDaTelaAtual } from '../Hero/imagens'
 import styles from './Loader.module.css'
 
 const TEMPO_MINIMO = 1200 // não pisca na tela quando tudo já está em cache
@@ -30,12 +29,9 @@ function Loader({ aoSair, aoTerminar }: Props) {
     let cancelado = false
     document.documentElement.style.overflow = 'hidden' // trava a rolagem enquanto carrega
 
-    // O que precisa estar pronto antes de mostrar o site: fontes e as duas camadas da foto do hero.
-    const tarefas: Promise<unknown>[] = [
-      document.fonts.ready,
-      carregarImagem(fotoFundo),
-      carregarImagem(fotoRecorte),
-    ]
+    // O que precisa estar pronto antes de mostrar o site: fontes e a(s) foto(s) do hero
+    // do tamanho desta tela (no celular não baixa as fotos grandes do desktop).
+    const tarefas: Promise<unknown>[] = [document.fonts.ready, ...fotosDaTelaAtual().map(carregarImagem)]
     let concluidas = 0
     tarefas.forEach((tarefa) =>
       tarefa.then(() => {

@@ -40,13 +40,13 @@
   background:
     linear-gradient(
       90deg,
-      rgb(10 10 15 / 0.92) 0%,
-      rgb(10 10 15 / 0.78) 28%,
-      rgb(10 10 15 / 0.25) 48%,
-      rgb(10 10 15 / 0) 62%
+      rgb(10 10 15 / 0.72) 0%,
+      rgb(10 10 15 / 0.5) 26%,
+      rgb(10 10 15 / 0.12) 44%,
+      rgb(10 10 15 / 0) 56%
     ),
-    linear-gradient(180deg, rgb(10 10 15 / 0.55) 0%, rgb(10 10 15 / 0) 18%),
-    linear-gradient(0deg, var(--cor-fundo) 0%, rgb(10 10 15 / 0) 22%);
+    linear-gradient(180deg, rgb(10 10 15 / 0.35) 0%, rgb(10 10 15 / 0) 14%),
+    linear-gradient(0deg, var(--cor-fundo) 0%, rgb(10 10 15 / 0) 16%);
 }
 
 /* ---------- Container (limita o conteúdo a 1400px) ---------- */
@@ -137,6 +137,46 @@
 
 .idioma button[aria-pressed='true'] {
   color: var(--cor-texto);
+}
+
+/* Botão de menu (hambúrguer): escondido no desktop, aparece no celular. */
+.botaoMenu {
+  display: none;
+  position: relative;
+  z-index: 2; /* fica por cima do menu aberto, para virar o "X" de fechar */
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.botaoMenu span {
+  position: absolute;
+  left: 50%;
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cor-texto);
+  transition: transform 0.3s ease;
+}
+
+.botaoMenu span:first-child {
+  transform: translate(-50%, -4px);
+}
+
+.botaoMenu span:last-child {
+  transform: translate(-50%, 4px);
+}
+
+/* Aberto: as duas linhas giram e formam um X. */
+.botaoMenuAberto span:first-child {
+  transform: translate(-50%, 0) rotate(45deg);
+}
+
+.botaoMenuAberto span:last-child {
+  transform: translate(-50%, 0) rotate(-45deg);
 }
 
 /* ---------- Corpo: esquerda + direita ---------- */
@@ -240,7 +280,8 @@
 .botaoPrimario:focus-visible,
 .botaoSecundario:focus-visible,
 .links a:focus-visible,
-.idioma button:focus-visible {
+.idioma button:focus-visible,
+.botaoMenu:focus-visible {
   outline: 2px solid var(--cor-magenta);
   outline-offset: 4px;
 }
@@ -275,10 +316,15 @@
     opacity: 0;
   }
 
-  .animar .menu,
   .animar .conteudo,
   .animar .frase {
     animation: surgir 0.8s ease-out both;
+  }
+
+  /* O menu só aparece (sem subir): um transform nele prenderia o menu de tela cheia do celular
+     dentro da barra, porque position: fixed passa a contar a partir de quem tem transform. */
+  .animar .menu {
+    animation: aparecer 0.8s ease-out both;
   }
 
   .animar .conteudo {
@@ -294,5 +340,162 @@
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+/* =====================================================================
+   Responsivo. Os mesmos limites estão em imagens.ts.
+   Acima de 767px fica o layout do desktop (com parallax). Mobile ≤767 · Small ≤549
+   ===================================================================== */
+
+/* ---------- Mobile: nome centralizado em cima da cabeça, resto centralizado embaixo ---------- */
+@media (max-width: 767px) {
+  /* Uma foto só: o recorte não é usado (a source do <picture> é um GIF vazio). */
+  .pessoa {
+    display: none;
+  }
+
+  /* Mesmo roxo do topo da foto: a foto desce um pouco e o espaço de cima continua "sendo a foto". */
+  .hero {
+    background: linear-gradient(90deg, rgb(30 21 36), rgb(43 30 57));
+  }
+
+  /* A foto desce (libera espaço para o nome em cima) e some suavemente nas duas pontas.
+     Fica um pouco acima da base para o cargo cair no peito, e não no queixo. */
+  .fundo {
+    inset: auto 0 9%;
+    height: 80%;
+    object-position: 55% 0;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 85%, transparent);
+    mask-image: linear-gradient(transparent, #000 22%, #000 85%, transparent);
+  }
+
+  /* Escurece só a base, onde ficam o cargo e os botões. */
+  .camada {
+    background:
+      linear-gradient(180deg, rgb(10 10 15 / 0.35) 0%, rgb(10 10 15 / 0) 30%),
+      linear-gradient(
+        0deg,
+        var(--cor-fundo) 0%,
+        rgb(10 10 15 / 0.85) 22%,
+        rgb(10 10 15 / 0.3) 40%,
+        rgb(10 10 15 / 0) 52%
+      );
+  }
+
+  /* Tudo centralizado. O .conteudo estica e empurra o cargo e os botões para a base. */
+  .corpo {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding-block: 5.5rem 3rem;
+    text-align: center;
+  }
+
+  .conteudo {
+    top: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cargo {
+    margin-top: auto;
+  }
+
+  .botoes {
+    justify-content: center;
+  }
+
+  .menu {
+    padding-block: 1.25rem;
+  }
+
+  .botaoMenu {
+    display: block;
+  }
+
+  /* Os links viram um menu de tela cheia, escondido até abrir. */
+  .links {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    background: rgb(10 10 15 / 0.96);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s;
+  }
+
+  .linksAbertos {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .links a {
+    font-family: var(--fonte-titulo);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+  }
+
+  .saudacao {
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+  }
+
+  .nome {
+    font-size: clamp(3.5rem, 15vw, 5rem);
+  }
+
+  .cargo {
+    font-size: 1rem;
+  }
+
+  /* Botões bem menores no celular. */
+  .botoes {
+    gap: 0.625rem;
+    margin-top: 1.5rem;
+  }
+
+  .botaoPrimario,
+  .botaoSecundario {
+    min-height: 2.375rem;
+    padding: 0 1.125rem;
+    font-size: 0.875rem;
+  }
+
+  .frase {
+    font-size: 1.0625rem;
+  }
+}
+
+/* ---------- Small: celular pequeno ---------- */
+@media (max-width: 549px) {
+  .container {
+    --respiro: 1.5rem;
+  }
+
+  .fundo {
+    height: 78%;
+    object-position: 57% 0;
+  }
+
+  .corpo {
+    gap: 1.25rem;
+    padding-bottom: 2.5rem;
   }
 }
