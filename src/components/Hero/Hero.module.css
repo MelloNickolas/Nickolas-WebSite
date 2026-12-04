@@ -1,0 +1,298 @@
+/* Camadas: fundo (0) → recorte da pessoa (1) → camada escura (2) → menu e textos (3) */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Mantém o rosto (um pouco à direita do centro) sempre visível quando a tela corta a foto. */
+  object-position: 60% 30%;
+  will-change: transform;
+}
+
+/* Parallax: --mx/--my vão de -1 a 1 (posição do mouse, vindas do useParallax).
+   As fotos andam para o lado oposto do mouse; a pessoa anda mais que o fundo porque está "mais perto".
+   O scale(1.05) deixa uma sobra nas bordas para nunca aparecer canto vazio. */
+.fundo {
+  z-index: 0;
+  transform: translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -6px), 0) scale(1.05);
+}
+
+.pessoa {
+  z-index: 1;
+  transform: translate3d(calc(var(--mx, 0) * -24px), calc(var(--my, 0) * -14px), 0) scale(1.05);
+}
+
+/* Escurece a esquerda (onde fica o nome, por cima do feixe magenta),
+   o topo (menu) e a base (passagem para a próxima seção). */
+.camada {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(10 10 15 / 0.92) 0%,
+      rgb(10 10 15 / 0.78) 28%,
+      rgb(10 10 15 / 0.25) 48%,
+      rgb(10 10 15 / 0) 62%
+    ),
+    linear-gradient(180deg, rgb(10 10 15 / 0.55) 0%, rgb(10 10 15 / 0) 18%),
+    linear-gradient(0deg, var(--cor-fundo) 0%, rgb(10 10 15 / 0) 22%);
+}
+
+/* ---------- Container (limita o conteúdo a 1400px) ---------- */
+
+.container {
+  --respiro: clamp(2rem, 5vw, 5rem); /* folga lateral quando a tela é menor que 1400px */
+
+  position: relative;
+  z-index: 3;
+  width: min(1400px, 100% - 2 * var(--respiro));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+}
+
+/* ---------- Menu ---------- */
+
+/* PT|EN na esquerda, links na direita.
+   Fica "solto" no topo (absolute) para não empurrar o centro do corpo para baixo. */
+.menu {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 2rem;
+}
+
+.links {
+  display: flex;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  position: relative;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: var(--gradiente);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  color: var(--cor-texto);
+}
+
+.links a:hover::after,
+.links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.idioma {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+}
+
+.idioma button {
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+}
+
+.idioma button[aria-pressed='true'] {
+  color: var(--cor-texto);
+}
+
+/* ---------- Corpo: esquerda + direita ---------- */
+
+/* Ocupa a tela toda e centraliza os dois lados na vertical.
+   O padding de baixo (10% da tela) sobe o centro em 5%. */
+.corpo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: 10svh;
+  /* Os textos andam um pouco a favor do mouse (ao contrário das fotos): reforça a profundidade. */
+  transform: translate3d(calc(var(--mx, 0) * 8px), calc(var(--my, 0) * 5px), 0);
+}
+
+/* ---------- Texto da esquerda ---------- */
+
+.conteudo {
+  position: relative;
+  top: 4svh; /* desce só o lado esquerdo, sem mexer na frase da direita */
+  max-width: 44rem;
+}
+
+/* Linhas do nome bem juntas; entre os blocos de texto, espaço para respirar. */
+.saudacao {
+  margin: 0 0 1rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+.nome {
+  font-size: clamp(4.5rem, 7.5vw, 7.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.cargo {
+  margin: 2rem 0 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cargo span {
+  display: block;
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Botões ---------- */
+
+.botoes {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.75rem;
+}
+
+.botaoPrimario,
+.botaoSecundario {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+
+.botaoPrimario {
+  background: var(--gradiente);
+  color: var(--cor-texto);
+  box-shadow: 0 8px 24px rgb(123 47 247 / 0.35);
+}
+
+.botaoPrimario:hover,
+.botaoPrimario:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgb(214 51 255 / 0.45);
+}
+
+.botaoSecundario {
+  border: 1.5px solid rgb(255 255 255 / 0.6);
+  color: var(--cor-texto);
+}
+
+.botaoSecundario:hover,
+.botaoSecundario:focus-visible {
+  transform: translateY(-2px);
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+.botaoPrimario:focus-visible,
+.botaoSecundario:focus-visible,
+.links a:focus-visible,
+.idioma button:focus-visible {
+  outline: 2px solid var(--cor-magenta);
+  outline-offset: 4px;
+}
+
+/* ---------- Frase da direita ---------- */
+
+.frase {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-shadow: 0 2px 16px rgb(10 10 15 / 0.6);
+}
+
+.frase span {
+  background: var(--gradiente-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Entrada suave ---------- */
+
+/* Os textos ficam escondidos atrás da tela de carregamento
+   e só entram quando ela começa a subir (classe .animar). */
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not(.animar) .menu,
+  .hero:not(.animar) .conteudo,
+  .hero:not(.animar) .frase {
+    opacity: 0;
+  }
+
+  .animar .menu,
+  .animar .conteudo,
+  .animar .frase {
+    animation: surgir 0.8s ease-out both;
+  }
+
+  .animar .conteudo {
+    animation-delay: 0.25s;
+  }
+
+  .animar .frase {
+    animation-delay: 0.45s;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

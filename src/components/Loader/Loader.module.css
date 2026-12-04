@@ -1,0 +1,76 @@
+/* Tela cheia por cima de tudo, fundo roxo escuro com um brilho no centro. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 50% 45%,
+    var(--cor-roxo-profundo) 0%,
+    var(--cor-roxo-escuro) 60%
+  );
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1); /* mesma duração de DURACAO_SAIDA */
+}
+
+/* Saída: a tela sobe e revela o site. */
+.saindo {
+  transform: translateY(-100%);
+}
+
+.centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nome {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.barra {
+  width: 12rem;
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  overflow: hidden;
+}
+
+/* Cresce conforme as tarefas terminam (--progresso vai de 0 a 1). */
+.preenchimento {
+  height: 100%;
+  background: var(--gradiente-texto);
+  transform: scaleX(var(--progresso));
+  transform-origin: left;
+  transition: transform 0.6s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .centro {
+    animation: surgir 0.6s ease-out both;
+  }
+}
+
+/* Quem pede menos movimento: some com um fade curto, sem subir. */
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    transition: opacity 0.3s;
+  }
+
+  .saindo {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
