@@ -5,11 +5,7 @@
   z-index: 100;
   display: grid;
   place-items: center;
-  background: radial-gradient(
-    circle at 50% 45%,
-    var(--cor-roxo-profundo) 0%,
-    var(--cor-roxo-escuro) 60%
-  );
+  background: var(--cor-fundo); /* mesmo fundo das seções (ex.: Projetos em destaque) */
   transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1); /* mesma duração de DURACAO_SAIDA */
 }
 

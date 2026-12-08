@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import Hero from './components/Hero/Hero'
 import Loader from './components/Loader/Loader'
+import Projetos from './components/Projetos/Projetos'
 
 function App() {
   const [carregando, setCarregando] = useState(true)
@@ -14,7 +15,9 @@ function App() {
     <>
       {carregando && <Loader aoSair={aoSair} aoTerminar={aoTerminar} />}
       <Hero animar={heroPronto} />
-      <main></main>
+      <main>
+        <Projetos />
+      </main>
     </>
   )
 }

@@ -4,13 +4,16 @@
   --cor-fundo: #0a0a0f;
   --cor-roxo: #7b2ff7;
   --cor-roxo-profundo: #3d1470;
-  --cor-roxo-escuro: #170830; /* fundo da tela de carregamento */
+  --cor-roxo-escuro: #170830;
   --cor-magenta: #d633ff;
   --cor-texto: #ffffff;
   --cor-texto-suave: #b8b8c4;
-  --gradiente: linear-gradient(135deg, var(--cor-roxo), var(--cor-magenta));
-  /* Versão clara do gradiente, para texto em cima da foto (o roxo puro some no fundo roxo). */
-  --gradiente-texto: linear-gradient(90deg, var(--cor-magenta), #f2b5ff);
+  /* Gradientes mínimos no magenta: dois tons bem próximos, só para não ficar chapado. */
+  --gradiente: linear-gradient(135deg, #c22cf5, var(--cor-magenta));
+  /* Para texto: magenta um pouco mais claro na ponta. */
+  --gradiente-texto: linear-gradient(90deg, var(--cor-magenta), #e066ff);
+  /* Linha fininha que divide uma seção da outra. */
+  --cor-divisor: rgb(123 47 247 / 0.28);
 
   --fonte-titulo: 'Poppins', system-ui, sans-serif;
   --fonte-texto: 'Inter', system-ui, sans-serif;
@@ -46,4 +49,9 @@ h3 {
 img {
   display: block;
   max-width: 100%;
+}
+
+/* Cada seção depois do hero começa com a linha roxa fininha. */
+main > section {
+  border-top: 1px solid var(--cor-divisor);
 }

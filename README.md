@@ -19,10 +19,13 @@ O site abre em `http://localhost:5173`.
 
 ```
 src/
-├── assets/images/hero/   # fotos do hero: desktop (fundo + recorte do parallax), tablet, mobile e small
+├── assets/images/
+│   ├── hero/             # fotos do hero: desktop (fundo + recorte do parallax), mobile e small
+│   └── projects/         # prints dos projetos em destaque
 ├── components/
 │   ├── Hero/             # primeira tela: menu, nome, botões e foto
-│   └── Loader/           # tela de carregamento
+│   ├── Loader/           # tela de carregamento
+│   └── Projetos/         # 3 projetos em destaque
 ├── hooks/useParallax.ts  # movimento das camadas acompanhando o mouse
 ├── App.tsx               # página principal
 ├── index.css             # cores, fontes e estilos globais
