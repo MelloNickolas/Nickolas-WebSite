@@ -1,0 +1,50 @@
+# Publica o site no GitHub Pages a cada push na main.
+# O Pages não roda o Vite: ele só serve arquivos prontos. Então aqui o site é
+# montado (npm run build) e só a pasta dist vai para o ar.
+name: Deploy no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite rodar na mão pela aba Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Se dois pushes chegarem juntos, só o último é publicado.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # O site fica em mellonickolas.github.io/Nickolas-WebSite/, numa subpasta,
+      # então os arquivos precisam ser buscados a partir de /Nickolas-WebSite/.
+      - run: npm run build -- --base=/Nickolas-WebSite/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -120,7 +120,7 @@ function Hero({ animar }: Props) {
               <a className={styles.botaoPrimario} href="#projetos">
                 Ver projetos
               </a>
-              <a className={styles.botaoSecundario} href="/curriculo-nickolas-mello.pdf" target="_blank" rel="noreferrer">
+              <a className={styles.botaoSecundario} href={`${import.meta.env.BASE_URL}curriculo-nickolas-mello.pdf`} target="_blank" rel="noreferrer">
                 Currículo
               </a>
             </div>
