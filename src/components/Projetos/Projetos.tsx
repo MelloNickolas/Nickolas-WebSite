@@ -1,6 +1,9 @@
 import printTarefa360 from '../../assets/images/projects/tarefa360.webp'
 import printVortex from '../../assets/images/projects/vortex-solo.webp'
+import type { CSSProperties } from 'react'
 import printZero14 from '../../assets/images/projects/zero14.webp'
+import { aoMoverInclinar, aoSairInclinar } from '../../utils/inclinar'
+import TituloSecao from '../TituloSecao/TituloSecao'
 import styles from './Projetos.module.css'
 
 type Projeto = {
@@ -57,10 +60,11 @@ function Projetos() {
     <section className={styles.projetos} id="projetos" aria-labelledby="titulo-projetos">
       <div className={styles.container}>
         <header className={styles.topo}>
-          <h2 id="titulo-projetos" className={styles.titulo}>
-            Projetos em destaque
-          </h2>
-          <a className={styles.verTodos} href="https://github.com/MelloNickolas" target="_blank" rel="noreferrer">
+          <TituloSecao id="titulo-projetos" texto="Projetos em" destaque="destaque" />
+          <a
+            className={styles.verTodos}
+            data-revelar
+            style={{ '--atraso': '500ms' } as CSSProperties} href="https://github.com/MelloNickolas" target="_blank" rel="noreferrer">
             Ver todos no GitHub
             <Seta />
           </a>
@@ -68,8 +72,20 @@ function Projetos() {
 
         <ol className={styles.lista}>
           {projetos.map((projeto, indice) => (
-            <li key={projeto.nome}>
-              <a className={styles.card} href={projeto.link} target="_blank" rel="noreferrer">
+            // Os cards entram em cascata (--atraso) e o print inclina seguindo o mouse.
+            <li
+              key={projeto.nome}
+              data-revelar
+              style={{ '--atraso': `${indice * 120}ms` } as CSSProperties}
+            >
+              <a
+                className={styles.card}
+                href={projeto.link}
+                target="_blank"
+                rel="noreferrer"
+                onPointerMove={aoMoverInclinar}
+                onPointerLeave={aoSairInclinar}
+              >
                 <div className={styles.imagem}>
                   <img
                     src={projeto.imagem}

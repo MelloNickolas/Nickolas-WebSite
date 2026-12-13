@@ -205,21 +205,21 @@
 
 /* Linhas do nome bem juntas; entre os blocos de texto, espaço para respirar. */
 .saudacao {
-  margin: 0 0 1rem;
-  font-size: 1.375rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--cor-texto-suave);
 }
 
 .nome {
-  font-size: clamp(4.5rem, 7.5vw, 7.5rem);
-  line-height: 1;
+  font-size: clamp(3.75rem, 6.2vw, 6.25rem);
+  line-height: 0.92;
   letter-spacing: -0.03em;
 }
 
 .cargo {
-  margin: 2rem 0 0;
-  font-size: 1.375rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -235,17 +235,17 @@
 .botoes {
   display: flex;
   gap: 1rem;
-  margin-top: 2.75rem;
+  margin-top: 2rem;
 }
 
 .botaoPrimario,
 .botaoSecundario {
   display: inline-flex;
   align-items: center;
-  min-height: 3rem;
-  padding: 0 1.75rem;
+  min-height: 2.75rem;
+  padding: 0 1.5rem;
   border-radius: 999px;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
   transition:
@@ -291,7 +291,7 @@
 .frase {
   margin: 0;
   font-family: var(--fonte-titulo);
-  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;

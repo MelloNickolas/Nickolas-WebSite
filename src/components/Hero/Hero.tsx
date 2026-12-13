@@ -4,8 +4,8 @@ import styles from './Hero.module.css'
 import { fotos, imagemVazia, telas } from './imagens'
 
 const links = [
-  { href: '#sobre', texto: 'Sobre' },
   { href: '#projetos', texto: 'Projetos' },
+  { href: '#sobre', texto: 'Sobre' },
   { href: '#experiencia', texto: 'Experiência' },
   { href: '#contato', texto: 'Contato' },
 ]

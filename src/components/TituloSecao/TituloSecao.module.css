@@ -1,0 +1,80 @@
+/* Título das seções: a última palavra fica em destaque (magenta e sublinhada). */
+
+.titulo {
+  font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Cada palavra fica numa "máscara" (overflow: hidden) para poder subir de baixo dela. */
+.palavra {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: bottom;
+}
+
+.palavra > span {
+  display: inline-block;
+}
+
+.destaque {
+  position: relative;
+}
+
+.destaque > span {
+  background: var(--gradiente-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Sublinhado grosso em gradiente embaixo da palavra em destaque. */
+.destaque::after {
+  content: '';
+  position: absolute;
+  left: 0.04em;
+  right: 0;
+  bottom: 0.06em;
+  height: 0.07em;
+  border-radius: 999px;
+  background: var(--gradiente);
+}
+
+/* ---------- Entrada ao rolar (o hook useRevelarAoRolar marca data-visivel) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .palavra > span {
+    transform: translateY(110%);
+    transition: transform 0.8s var(--ease-saida);
+    transition-delay: calc(0.1s + var(--i, 0) * 90ms);
+  }
+
+  .destaque::after {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-saida) 0.75s;
+  }
+
+  .raiz[data-visivel] .palavra > span {
+    transform: none;
+  }
+
+  .raiz[data-visivel] .destaque::after {
+    transform: scaleX(1);
+  }
+
+  /* Passar o mouse no título faz o sublinhado "respirar". */
+  .titulo:hover .destaque::after {
+    animation: pulsar 0.9s ease-in-out;
+  }
+}
+
+@keyframes pulsar {
+  50% {
+    transform: scaleX(0.55);
+  }
+}

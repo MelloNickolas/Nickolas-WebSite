@@ -55,3 +55,32 @@ img {
 main > section {
   border-top: 1px solid var(--cor-divisor);
 }
+
+/* ---------- Movimento ---------- */
+
+:root {
+  /* Saída rápida e chegada suave: usada em todas as entradas ao rolar. */
+  --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Entrada ao rolar: o hook useRevelarAoRolar marca data-visivel quando o elemento aparece.
+     O título das seções tem a animação própria (palavra por palavra). --atraso cria a cascata. */
+  [data-revelar]:not([data-revelar='titulo']) {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.7s var(--ease-saida),
+      transform 0.7s var(--ease-saida);
+    transition-delay: var(--atraso, 0ms);
+  }
+
+  [data-revelar][data-visivel] {
+    opacity: 1;
+    transform: none;
+  }
+}
