@@ -1,0 +1,101 @@
+/* Duas fitas inclinadas formando um "X" bem aberto. Cores sólidas, sem gradiente. */
+.faixa {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(7rem, 12vw, 10rem);
+  overflow: hidden; /* as fitas são mais largas que a tela por causa da inclinação */
+}
+
+.fita {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  overflow: hidden;
+  padding-block: clamp(0.7rem, 1.2vw, 1rem);
+}
+
+.frente {
+  z-index: 1;
+  background: var(--cor-magenta);
+  color: #14061f;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 18px 40px -18px rgb(214 51 255 / 0.6);
+}
+
+.tras {
+  background: var(--cor-roxo-profundo);
+  color: transparent;
+  transform: rotate(2.5deg);
+}
+
+.trilho {
+  display: flex;
+  width: max-content;
+}
+
+.grupo {
+  display: flex;
+  flex: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  padding-right: clamp(1rem, 2vw, 1.75rem);
+  font-family: var(--fonte-titulo);
+  font-size: max(var(--fonte-minima), calc(clamp(1.125rem, 2vw, 1.625rem) * var(--escala-fonte)));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* texto vazado (só o contorno) na fita de trás */
+.tras .item {
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.55);
+}
+
+.brilho {
+  width: 0.8em;
+  height: 0.8em;
+  fill: currentcolor;
+}
+
+.tras .brilho {
+  fill: var(--cor-magenta);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frente .trilho {
+    animation: andar 38s linear infinite;
+  }
+
+  .tras .trilho {
+    animation: andar 46s linear infinite reverse;
+  }
+
+  /* passar o mouse pausa as fitas para dar para ler */
+  .faixa:hover .trilho {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes andar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* no celular a tela é estreita: inclina mais para o "X" continuar aparecendo */
+@media (max-width: 600px) {
+  .frente {
+    transform: rotate(-5deg);
+  }
+
+  .tras {
+    transform: rotate(5deg);
+  }
+}

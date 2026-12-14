@@ -67,7 +67,7 @@
   border-radius: 6px;
   background: var(--cor-fundo);
   font-family: var(--fonte-titulo);
-  font-size: 0.75rem;
+  font-size: max(var(--fonte-minima), calc(0.75rem * var(--escala-fonte)));
   font-weight: 500;
   color: var(--cor-texto);
   white-space: nowrap;

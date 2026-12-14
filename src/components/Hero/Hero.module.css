@@ -87,7 +87,7 @@
 
 .links a {
   position: relative;
-  font-size: 0.9375rem;
+  font-size: max(var(--fonte-minima), calc(0.9375rem * var(--escala-fonte)));
   font-weight: 500;
   color: var(--cor-texto-suave);
   text-decoration: none;
@@ -121,7 +121,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.875rem;
+  font-size: max(var(--fonte-minima), calc(0.875rem * var(--escala-fonte)));
   color: var(--cor-texto-suave);
 }
 
@@ -206,20 +206,20 @@
 /* Linhas do nome bem juntas; entre os blocos de texto, espaço para respirar. */
 .saudacao {
   margin: 0 0 0.75rem;
-  font-size: 1.125rem;
+  font-size: max(var(--fonte-minima), calc(1.125rem * var(--escala-fonte)));
   font-weight: 600;
   color: var(--cor-texto-suave);
 }
 
 .nome {
-  font-size: clamp(3.75rem, 6.2vw, 6.25rem);
+  font-size: max(var(--fonte-minima), calc(clamp(3.75rem, 6.2vw, 6.25rem) * var(--escala-fonte)));
   line-height: 0.92;
   letter-spacing: -0.03em;
 }
 
 .cargo {
   margin: 1.5rem 0 0;
-  font-size: 1.125rem;
+  font-size: max(var(--fonte-minima), calc(1.125rem * var(--escala-fonte)));
   font-weight: 600;
   line-height: 1.4;
 }
@@ -245,7 +245,7 @@
   min-height: 2.75rem;
   padding: 0 1.5rem;
   border-radius: 999px;
-  font-size: 0.9375rem;
+  font-size: max(var(--fonte-minima), calc(0.9375rem * var(--escala-fonte)));
   font-weight: 600;
   text-decoration: none;
   transition:
@@ -291,7 +291,7 @@
 .frase {
   margin: 0;
   font-family: var(--fonte-titulo);
-  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  font-size: max(var(--fonte-minima), calc(clamp(1.25rem, 1.8vw, 1.75rem) * var(--escala-fonte)));
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -447,22 +447,22 @@
 
   .links a {
     font-family: var(--fonte-titulo);
-    font-size: 1.75rem;
+    font-size: max(var(--fonte-minima), calc(1.75rem * var(--escala-fonte)));
     font-weight: 600;
     color: var(--cor-texto);
   }
 
   .saudacao {
     margin-bottom: 0.5rem;
-    font-size: 1.125rem;
+    font-size: max(var(--fonte-minima), calc(1.125rem * var(--escala-fonte)));
   }
 
   .nome {
-    font-size: clamp(3.5rem, 15vw, 5rem);
+    font-size: max(var(--fonte-minima), calc(clamp(3.5rem, 15vw, 5rem) * var(--escala-fonte)));
   }
 
   .cargo {
-    font-size: 1rem;
+    font-size: max(var(--fonte-minima), calc(1rem * var(--escala-fonte)));
   }
 
   /* Botões bem menores no celular. */
@@ -475,11 +475,11 @@
   .botaoSecundario {
     min-height: 2.375rem;
     padding: 0 1.125rem;
-    font-size: 0.875rem;
+    font-size: max(var(--fonte-minima), calc(0.875rem * var(--escala-fonte)));
   }
 
   .frase {
-    font-size: 1.0625rem;
+    font-size: max(var(--fonte-minima), calc(1.0625rem * var(--escala-fonte)));
   }
 }
 

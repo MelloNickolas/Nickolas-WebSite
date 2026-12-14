@@ -81,7 +81,7 @@
   border-radius: 999px;
   background: none;
   font-family: var(--fonte-titulo);
-  font-size: 0.875rem;
+  font-size: max(var(--fonte-minima), calc(0.875rem * var(--escala-fonte)));
   font-weight: 600;
   color: var(--cor-texto-suave);
   white-space: nowrap;
@@ -92,7 +92,7 @@
 .tr-cipo--g .tr-cipo__aba {
   min-height: 2.875rem;
   padding: 0 1.5rem;
-  font-size: 1rem;
+  font-size: max(var(--fonte-minima), calc(1rem * var(--escala-fonte)));
 }
 
 .tr-cipo__aba:hover,

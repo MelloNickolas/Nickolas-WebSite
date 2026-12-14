@@ -1,11 +1,10 @@
 /* Trajetória: título e abas no topo, linha do tempo embaixo. */
 .trajetoria {
   position: relative;
-  padding-block: clamp(5rem, 9vw, 8rem);
-  /* brilho roxo bem fraco atrás da linha, para a seção não ficar chapada */
-  background:
-    radial-gradient(60% 40% at 50% 30%, rgb(123 47 247 / 0.1), transparent 70%),
-    radial-gradient(50% 35% at 50% 85%, rgb(214 51 255 / 0.07), transparent 70%);
+  /* em cima fica menor: a faixa que vem antes já separa */
+  padding-block: clamp(3rem, 5vw, 4.5rem) clamp(5rem, 9vw, 8rem);
+  border-top: 0 !important; /* sem a linha divisória com a Stack */
+  /* sem fundo próprio: o mesmo fundo liso da Stack e dos Projetos */
 }
 
 .container {
@@ -24,7 +23,7 @@
 .intro {
   max-width: 34rem;
   margin: 1.25rem 0 0;
-  font-size: 1.0625rem;
+  font-size: max(var(--fonte-minima), calc(1.0625rem * var(--escala-fonte)));
   line-height: 1.6;
   color: var(--cor-texto-suave);
 }
@@ -58,12 +57,12 @@
 
 @media (max-width: 549px) {
   .intro {
-    font-size: 0.9375rem;
+    font-size: max(var(--fonte-minima), calc(0.9375rem * var(--escala-fonte)));
   }
 
   .abas :global(.tr-cipo__aba) {
     padding-inline: 1rem;
-    font-size: 0.875rem;
+    font-size: max(var(--fonte-minima), calc(0.875rem * var(--escala-fonte)));
   }
 }
 

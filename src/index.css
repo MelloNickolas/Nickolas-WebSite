@@ -18,7 +18,19 @@
   --fonte-titulo: 'Poppins', system-ui, sans-serif;
   --fonte-texto: 'Inter', system-ui, sans-serif;
 
+  /* Todo font-size do site é multiplicado por esta escala. No celular as letras ficam em 75%,
+     mas nunca abaixo de --fonte-minima, para continuar legível. */
+  --escala-fonte: 1;
+  --fonte-minima: 0px;
+
   color-scheme: dark;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --escala-fonte: 0.75;
+    --fonte-minima: 10px;
+  }
 }
 
 *,
@@ -33,6 +45,7 @@ body {
   background: var(--cor-fundo);
   color: var(--cor-texto);
   font-family: var(--fonte-texto);
+  font-size: calc(1rem * var(--escala-fonte));
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }

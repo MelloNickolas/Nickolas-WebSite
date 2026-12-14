@@ -24,7 +24,7 @@
 .nome {
   margin: 0;
   font-family: var(--fonte-titulo);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: max(var(--fonte-minima), calc(clamp(2rem, 4vw, 3rem) * var(--escala-fonte)));
   font-weight: 600;
   letter-spacing: -0.02em;
 }

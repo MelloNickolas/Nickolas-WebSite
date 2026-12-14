@@ -1,7 +1,7 @@
 /* Título das seções: a última palavra fica em destaque (magenta e sublinhada). */
 
 .titulo {
-  font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+  font-size: max(var(--fonte-minima), calc(clamp(1.875rem, 3.6vw, 3.25rem) * var(--escala-fonte)));
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;

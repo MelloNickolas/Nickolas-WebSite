@@ -1,6 +1,7 @@
 /* Projetos em destaque: 3 cards com o print grande, número, nome, tipo e seta (modelo da referência). */
 .projetos {
-  padding-block: clamp(5rem, 10vw, 8rem);
+  /* embaixo fica menor: a Stack vem logo em seguida */
+  padding-block: clamp(5rem, 10vw, 8rem) clamp(3rem, 5vw, 4.5rem);
 }
 
 .container {
@@ -25,7 +26,7 @@
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
-  font-size: 0.8125rem;
+  font-size: max(var(--fonte-minima), calc(0.8125rem * var(--escala-fonte)));
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -105,7 +106,7 @@
 /* 01 / 02 / 03 no gradiente da Nebula (no lugar do vermelho da referência). */
 .numero {
   font-family: var(--fonte-titulo);
-  font-size: clamp(1.875rem, 2.4vw, 2.25rem);
+  font-size: max(var(--fonte-minima), calc(clamp(1.875rem, 2.4vw, 2.25rem) * var(--escala-fonte)));
   font-weight: 600;
   line-height: 1;
   background: var(--gradiente-texto);
@@ -120,7 +121,7 @@
 }
 
 .nome {
-  font-size: 1rem;
+  font-size: max(var(--fonte-minima), calc(1rem * var(--escala-fonte)));
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -129,7 +130,7 @@
 .tipo,
 .stack {
   margin: 0.25rem 0 0;
-  font-size: 0.8125rem;
+  font-size: max(var(--fonte-minima), calc(0.8125rem * var(--escala-fonte)));
   line-height: 1.4;
   color: var(--cor-texto-suave);
 }
@@ -145,7 +146,7 @@
   gap: 0.5rem;
   flex-shrink: 0;
   margin-top: 0.125rem;
-  font-size: 0.75rem;
+  font-size: max(var(--fonte-minima), calc(0.75rem * var(--escala-fonte)));
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;

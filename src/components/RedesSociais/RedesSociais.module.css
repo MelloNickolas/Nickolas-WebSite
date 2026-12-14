@@ -7,7 +7,7 @@
 
 .rotulo {
   font-family: var(--fonte-titulo);
-  font-size: 0.75rem;
+  font-size: max(var(--fonte-minima), calc(0.75rem * var(--escala-fonte)));
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;

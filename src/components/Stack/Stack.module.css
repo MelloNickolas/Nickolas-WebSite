@@ -1,0 +1,539 @@
+/* Stack: um teclado claro (cada tecla é uma tecnologia) sobre o fundo escuro do site,
+   e o monitor ao lado mostrando a tecla apertada. */
+.stack {
+  --tinta: #16112a; /* texto dentro das teclas claras */
+  --chassi: #171126;
+  --saia: #a996d3; /* a "saia" da tecla, que dá a altura 3D */
+
+  position: relative;
+  border-top: 0 !important; /* sem a linha divisória: emenda direto nos Projetos */
+  /* colada nos Projetos em cima e na faixa embaixo */
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+
+.container {
+  --respiro: clamp(2rem, 5vw, 5rem);
+
+  width: min(1200px, 100% - 2 * var(--respiro));
+  margin-inline: auto;
+}
+
+.cabeca {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.intro {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  font-size: max(var(--fonte-minima), calc(1.0625rem * var(--escala-fonte)));
+  line-height: 1.6;
+  color: var(--cor-texto-suave);
+}
+
+.palco {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+/* ---------- Teclado ---------- */
+
+.teclado {
+  padding: clamp(0.9rem, 2vw, 1.4rem);
+  border-radius: 1.75rem;
+  background: var(--chassi);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 0 0 1px #2c2045,
+    0 34px 60px -30px rgb(0 0 0 / 0.8);
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+
+.linha + .linha {
+  border-top: 1px dashed #2e2348;
+}
+
+.rotuloLinha {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: max(var(--fonte-minima), calc(0.72rem * var(--escala-fonte)));
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8f84a8;
+}
+
+.teclas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.tecla {
+  --k: clamp(4.4rem, 5vw, 4.9rem);
+
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  width: var(--k);
+  height: var(--k);
+  padding: 0.6rem 0.15rem 0.45rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: #f4f0fb;
+  font-family: var(--fonte-texto);
+  font-size: max(var(--fonte-minima), calc(0.6875rem * var(--escala-fonte)));
+  font-weight: 600;
+  color: var(--tinta);
+  cursor: pointer;
+  box-shadow:
+    inset 0 -2px 0 #e3daf3,
+    0 5px 0 var(--saia),
+    0 10px 16px -6px rgb(0 0 0 / 0.55);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.linhaTambem .tecla {
+  --k: clamp(4.25rem, 4.6vw, 4.35rem);
+
+  font-size: max(var(--fonte-minima), calc(0.625rem * var(--escala-fonte)));
+}
+
+.tecla img {
+  width: 46%;
+  height: auto;
+  transition:
+    transform 0.3s var(--ease-saida),
+    opacity 0.25s ease,
+    filter 0.25s ease;
+}
+
+.nomeTecla {
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.25s ease;
+}
+
+/* LED no canto: acende na tecla escolhida e nas do projeto em destaque */
+.led {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d3c8e8;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .tecla:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 -2px 0 #e3daf3,
+      0 7px 0 var(--saia),
+      0 14px 20px -6px rgb(0 0 0 / 0.55);
+  }
+
+  .tecla:hover img {
+    transform: rotate(-8deg) scale(1.12);
+  }
+}
+
+/* apertada: desce até quase encostar no chassi */
+.tecla:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 -2px 0 #e3daf3,
+    0 1px 0 var(--saia),
+    0 3px 6px -3px rgb(0 0 0 / 0.55);
+}
+
+.tecla:focus-visible {
+  outline: 2.5px solid var(--cor-magenta);
+  outline-offset: 3px;
+}
+
+.tecla[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2.5px var(--cor-magenta),
+    0 5px 0 #b48ee6,
+    0 12px 22px -6px rgb(214 51 255 / 0.45);
+}
+
+.tecla[aria-pressed='true'] .led {
+  background: var(--cor-magenta);
+  box-shadow: 0 0 8px var(--cor-magenta);
+}
+
+/* projeto em destaque: as teclas da stack dele acendem em roxo, as outras apagam */
+.tecla[data-no-projeto] {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 2.5px var(--cor-roxo),
+    0 8px 0 #b49ee8,
+    0 16px 24px -8px rgb(123 47 247 / 0.5);
+}
+
+.tecla[data-no-projeto] .led {
+  background: var(--cor-roxo);
+  box-shadow: 0 0 8px var(--cor-roxo);
+}
+
+.stack[data-foco] .tecla:not([data-no-projeto]) img,
+.stack[data-foco] .tecla:not([data-no-projeto]) .nomeTecla {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+/* ---------- Monitor ---------- */
+
+.monitor {
+  position: sticky;
+  top: 2rem;
+  overflow: hidden;
+  border: 1px solid #2c1d45;
+  border-radius: 1.25rem;
+  background: #120b20;
+  color: #e6e1f2;
+  color-scheme: dark;
+  box-shadow: 0 40px 80px -40px rgb(40 10 90 / 0.7);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #2a1c40;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: max(var(--fonte-minima), calc(0.75rem * var(--escala-fonte)));
+  color: #9a8fb5;
+}
+
+.bolinhas {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.bolinhas i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.bolinhas i:nth-child(2) {
+  background: #febc2e;
+}
+
+.bolinhas i:nth-child(3) {
+  background: #28c840;
+}
+
+.arquivo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aoVivo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #3a2a58;
+  border-radius: 999px;
+  font-size: max(var(--fonte-minima), calc(0.6875rem * var(--escala-fonte)));
+}
+
+.aoVivo::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cor-magenta);
+  box-shadow: 0 0 6px var(--cor-magenta);
+}
+
+.tela {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.iconeGrande {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.iconeGrande img {
+  width: 2.9rem;
+  height: auto;
+}
+
+.grupo {
+  margin: 0;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: max(var(--fonte-minima), calc(0.72rem * var(--escala-fonte)));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-magenta);
+}
+
+.nome {
+  margin-top: 0.2rem;
+  font-size: max(var(--fonte-minima), calc(clamp(1.6rem, 2.6vw, 2.1rem) * var(--escala-fonte)));
+  font-weight: 700;
+  color: #fff;
+}
+
+.comentario {
+  margin: 1.4rem 0 0;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: max(var(--fonte-minima), calc(0.78rem * var(--escala-fonte)));
+  color: #8a7eaa;
+}
+
+.uso {
+  min-height: 3.2em;
+  margin: 0.45rem 0 0;
+  font-size: max(var(--fonte-minima), calc(1.0625rem * var(--escala-fonte)));
+  line-height: 1.6;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--cor-magenta);
+}
+
+.projetos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projeto {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid #3a2a58;
+  border-radius: 999px;
+  background: #1b1230;
+  font-family: var(--fonte-texto);
+  font-size: max(var(--fonte-minima), calc(0.8125rem * var(--escala-fonte)));
+  font-weight: 500;
+  color: #e6e1f2;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+  touch-action: manipulation;
+}
+
+.projeto:hover,
+.projeto:focus-visible,
+.projeto[aria-pressed='true'] {
+  border-color: var(--cor-magenta);
+  background: #2a1240;
+  color: #fff;
+  box-shadow: 0 0 0 3px rgb(214 51 255 / 0.2);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.dica {
+  margin: 1.25rem 0 0;
+  font-size: max(var(--fonte-minima), calc(0.75rem * var(--escala-fonte)));
+  color: #8a7eaa;
+}
+
+.somenteLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Movimento ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* as teclas caem no chassi uma depois da outra quando o teclado aparece */
+  .tecla {
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease,
+      translate 0.55s var(--ease-saida) calc(0.35s + var(--i, 0) * 45ms),
+      opacity 0.4s ease calc(0.35s + var(--i, 0) * 45ms);
+  }
+
+  .teclado:not([data-visivel]) .tecla {
+    opacity: 0;
+    translate: 0 -18px;
+  }
+
+  /* cada tecla escolhida dá uma apertada */
+  .tecla[aria-pressed='true'] {
+    animation: apertar 0.38s var(--ease-saida);
+  }
+
+  .topo {
+    animation: subir 0.4s var(--ease-saida) both;
+  }
+
+  .iconeGrande {
+    animation: estourar 0.5s var(--ease-saida) both;
+  }
+
+  /* texto "digitado" letra por letra */
+  .uso > span:not(.cursor) {
+    opacity: 0;
+    animation: letra 0.01s linear forwards;
+    animation-delay: calc(0.25s + var(--i) * 14ms);
+  }
+
+  .cursor {
+    animation: piscar 1s steps(1) infinite;
+  }
+
+  .projetos li {
+    animation: estourar 0.4s var(--ease-saida) both;
+    animation-delay: calc(0.45s + var(--i) * 70ms);
+  }
+
+  .aoVivo::before {
+    animation: pulsar 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes apertar {
+  35% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes estourar {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes letra {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulsar {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Responsivo ---------- */
+
+/* telas médias (notebook pequeno): o nome da fileira sobe para cima das teclas, para caber tudo numa linha */
+@media (max-width: 1200px) {
+  .linha {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+}
+
+
+@media (max-width: 900px) {
+  .palco {
+    grid-template-columns: 1fr;
+  }
+
+  .monitor {
+    position: relative;
+    top: 0;
+    scroll-margin: 1.5rem;
+  }
+}
+
+@media (max-width: 549px) {
+  .intro {
+    font-size: max(var(--fonte-minima), calc(0.9375rem * var(--escala-fonte)));
+  }
+
+  .linha {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .tecla {
+    --k: 3.9rem;
+
+    padding-inline: 0.1rem;
+    font-size: max(var(--fonte-minima), calc(0.5625rem * var(--escala-fonte))); /* "PostgreSQL" e "Spring Boot" cabem sem cortar */
+    letter-spacing: -0.01em;
+  }
+
+  .linhaTambem .tecla {
+    --k: 3.9rem;
+  }
+
+  .uso {
+    font-size: max(var(--fonte-minima), calc(0.9375rem * var(--escala-fonte)));
+  }
+}
