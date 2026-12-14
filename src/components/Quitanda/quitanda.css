@@ -1,0 +1,95 @@
+/* Quitanda: o tamanho de cada item é --tr-tam × --tr-s (escala que o componente anima).
+   Os itens crescem para cima, a partir da base do dock, e empurram os vizinhos. */
+
+.tr-quitanda {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  height: calc(var(--tr-tam) + 1.1rem); /* altura fixa: crescer não empurra o resto da página */
+  padding: 0.55rem;
+  border: 1px solid rgb(123 47 247 / 0.35);
+  border-radius: calc(var(--tr-tam) * 0.42);
+  background: rgb(20 14 34 / 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.tr-quitanda__item {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: calc(var(--tr-tam) * var(--tr-s, 1));
+  height: calc(var(--tr-tam) * var(--tr-s, 1));
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 30%;
+  background: rgb(255 255 255 / 0.05);
+  color: var(--cor-texto);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tr-quitanda__item:hover,
+.tr-quitanda__item:focus-visible {
+  border-color: rgb(214 51 255 / 0.6);
+  background: rgb(214 51 255 / 0.16);
+  color: var(--cor-magenta);
+}
+
+.tr-quitanda__item:focus-visible {
+  outline: 2px solid var(--cor-magenta);
+  outline-offset: 3px;
+}
+
+.tr-quitanda__icone {
+  display: grid;
+  width: 46%;
+  height: 46%;
+}
+
+.tr-quitanda__icone svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Nome da rede em cima do item, ao passar o mouse ou com o teclado. */
+.tr-quitanda__rotulo {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: 50%;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid rgb(123 47 247 / 0.4);
+  border-radius: 6px;
+  background: var(--cor-fundo);
+  font-family: var(--fonte-titulo);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--cor-texto);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 4px;
+  transition:
+    opacity 0.15s ease,
+    translate 0.15s ease;
+}
+
+.tr-quitanda__item:hover .tr-quitanda__rotulo,
+.tr-quitanda__item:focus-visible .tr-quitanda__rotulo {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.tr-quitanda__ponto {
+  position: absolute;
+  bottom: -0.4rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--cor-magenta);
+}

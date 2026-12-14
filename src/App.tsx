@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import Hero from './components/Hero/Hero'
 import Loader from './components/Loader/Loader'
+import PatchNotes from './components/PatchNotes/PatchNotes'
 import Projetos from './components/Projetos/Projetos'
 import Sobre from './components/Sobre/Sobre'
 import { useRevelarAoRolar } from './hooks/useRevelarAoRolar'
@@ -21,6 +22,7 @@ function App() {
       <main>
         <Projetos />
         <Sobre />
+        <PatchNotes />
       </main>
     </>
   )

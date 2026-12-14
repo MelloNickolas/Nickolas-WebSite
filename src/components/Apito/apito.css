@@ -1,0 +1,109 @@
+/* Apito: o componente move o botão (transform) e o rótulo um pouco menos, dando profundidade.
+   Aqui ficam o visual das variantes e o "apito" que sobe no clique. */
+
+.tr-apito {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--fonte-titulo);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  will-change: transform;
+  transition:
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.tr-apito:focus-visible {
+  outline: 2px solid var(--cor-magenta);
+  outline-offset: 3px;
+}
+
+.tr-apito__rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+/* ---------- Variantes ---------- */
+
+.tr-apito--roxo {
+  background: var(--gradiente);
+  color: var(--cor-texto);
+  box-shadow: 0 0 24px rgb(214 51 255 / 0.3);
+}
+
+.tr-apito--roxo:hover {
+  box-shadow: 0 0 36px rgb(214 51 255 / 0.55);
+}
+
+.tr-apito--lima {
+  background: #b5ff39;
+  color: var(--cor-fundo);
+}
+
+.tr-apito--contorno {
+  border: 1px solid rgb(255 255 255 / 0.35);
+  background: transparent;
+  color: var(--cor-texto);
+}
+
+.tr-apito--contorno:hover {
+  border-color: var(--cor-magenta);
+}
+
+/* ---------- O "apito" que sobe do ponto do clique ---------- */
+
+.tr-apito__piui {
+  position: absolute;
+  bottom: 100%;
+  font-family: var(--fonte-titulo);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--cor-magenta);
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+  animation: tr-apito-piui 0.9s ease-out forwards;
+}
+
+@keyframes tr-apito-piui {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) rotate(var(--tr-rot)) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-4px) rotate(var(--tr-rot)) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) rotate(var(--tr-rot)) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-apito__piui {
+    animation: tr-apito-piui-suave 0.9s ease-out forwards;
+  }
+
+  @keyframes tr-apito-piui-suave {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+  }
+}

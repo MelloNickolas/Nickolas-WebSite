@@ -1,11 +1,16 @@
 import { useRef, type CSSProperties } from 'react'
 import fotoSobre from '../../assets/images/sobre/nickolas-sobre.webp'
 import { useParallax } from '../../hooks/useParallax'
+import MarcaTexto from '../MarcaTexto/MarcaTexto'
+import RedesSociais from '../RedesSociais/RedesSociais'
 import TituloSecao from '../TituloSecao/TituloSecao'
 import styles from './Sobre.module.css'
 
 // Atraso de cada bloco na cascata de entrada.
 const atraso = (ms: number) => ({ '--atraso': `${ms}ms` }) as CSSProperties
+
+// Marca-texto que acompanha a rolagem: a caneta anda conforme o parágrafo sobe na tela.
+const marca = { as: 'p', gatilho: 'rolagem', revelarTexto: false, cor: 'var(--cor-magenta)' } as const
 
 /* Versão curta do "Sobre" aprovado no LinkedIn. Bracell e Nebula em detalhe ficam na seção Experiência. */
 function Sobre() {
@@ -36,25 +41,28 @@ function Sobre() {
           </p>
 
           <div className={styles.texto}>
-            <p data-revelar style={atraso(450)}>
+            {/* Os trechos em <mark> ganham a caneta marca-texto. */}
+            <MarcaTexto {...marca} data-revelar style={atraso(450)}>
               Tudo começou com jogos. Eu queria entender por que um{' '}
               {/* Passar o mouse em "glitch" faz a palavra dar glitch (também acontece uma vez ao aparecer). */}
               <span className={styles.glitch} data-texto="glitch">
                 glitch
               </span>{' '}
-              acontecia, como um bug era possível. Essa curiosidade virou profissão.
-            </p>
-            <p data-revelar style={atraso(550)}>
+              acontecia, como um bug era possível. <mark>Essa curiosidade virou profissão.</mark>
+            </MarcaTexto>
+            <MarcaTexto {...marca} data-revelar style={atraso(550)}>
               Hoje sou desenvolvedor full-stack em formação (Ciência da Computação na UNISAGRADO),
               com foco em back-end com <strong>C#/.NET</strong> e front-end com{' '}
-              <strong>React</strong>. Desde 2025 entrego sites completos para clientes reais pela
-              Nebula, o meu estúdio.
-            </p>
-            <p data-revelar style={atraso(650)}>
+              <strong>React</strong>. Desde 2025 <mark>entrego sites completos para clientes reais</mark>{' '}
+              pela Nebula, o meu estúdio.
+            </MarcaTexto>
+            <MarcaTexto {...marca} data-revelar style={atraso(650)}>
               Estou estudando os fundamentos a fundo (memória, estruturas de dados, banco de dados)
-              porque quero entender o porquê das coisas, e não só fazer funcionar.
-            </p>
+              porque <mark>quero entender o porquê das coisas</mark>, e não só fazer funcionar.
+            </MarcaTexto>
           </div>
+
+          <RedesSociais className={styles.redes} data-revelar style={atraso(750)} />
         </div>
       </div>
     </section>

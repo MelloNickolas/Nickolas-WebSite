@@ -1,0 +1,57 @@
+/* Vai e Vem: todas as palavras ficam empilhadas na mesma célula do grid.
+   Só a atual aparece; a que sai sobe e some, a próxima vem de baixo.
+   A largura da janela é medida pelo componente e anima junto. */
+
+.tr-vaievem {
+  white-space: nowrap;
+}
+
+.tr-vaievem__janela {
+  display: inline-grid;
+  justify-items: start;
+  vertical-align: bottom;
+  overflow: clip;
+  overflow-clip-margin: 0.1em; /* não corta o pé do "g" nem o acento */
+  transition: width 0.5s var(--ease-saida, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.tr-vaievem__palavra {
+  grid-area: 1 / 1;
+  opacity: 0;
+  background: var(--gradiente-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tr-vaievem__palavra.is-atual {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tr-vaievem__palavra {
+    transform: translateY(0.8em);
+    filter: blur(6px);
+    transition:
+      opacity 0.45s var(--ease-saida, ease-out),
+      transform 0.6s var(--ease-saida, ease-out),
+      filter 0.45s ease-out;
+  }
+
+  .tr-vaievem__palavra.is-atual {
+    transform: none;
+    filter: none;
+  }
+
+  .tr-vaievem__palavra.is-saindo {
+    transform: translateY(-0.8em);
+    filter: blur(6px);
+  }
+}
+
+/* Quem pediu menos movimento vê só a troca suave, sem deslizar. */
+@media (prefers-reduced-motion: reduce) {
+  .tr-vaievem__palavra {
+    transition: opacity 0.4s ease;
+  }
+}

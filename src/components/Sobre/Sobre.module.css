@@ -80,8 +80,17 @@
 }
 
 .texto {
+  /* Trechos com marca-texto: brancos antes da caneta, escuros por cima da tinta magenta. */
+  --tr-marca-texto-letra: var(--cor-texto);
+  --tr-marca-texto-letra-tinta: var(--cor-fundo);
+
   margin-top: clamp(1.5rem, 3vw, 2rem);
   max-width: 38rem;
+}
+
+/* Redes sociais no fim do texto. */
+.redes {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
 }
 
 .texto p {

@@ -1,0 +1,540 @@
+/* Patch Notes: a foto do setup de fundo, a janela de changelog à esquerda e o texto à direita. */
+.patchNotes {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 0; /* a foto já começa sumindo no escuro, sem precisar da linha */
+  padding-block: clamp(6rem, 11vw, 9rem);
+}
+
+/* ---------- Fundo ---------- */
+
+.fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.fundo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+  /* Um pouco maior que a seção, para o parallax nunca mostrar a borda. */
+  transform: scale(1.06) translate3d(calc(var(--mx, 0) * -12px), calc(var(--my, 0) * -8px), 0);
+}
+
+/* Escuro forte à direita (texto) e sumindo no topo e na base, para emendar com as outras seções. */
+.fundo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(var(--cor-fundo), transparent 22%, transparent 75%, var(--cor-fundo)),
+    linear-gradient(270deg, rgb(10 10 15 / 0.94) 0%, rgb(10 10 15 / 0.78) 38%, rgb(10 10 15 / 0.45) 100%);
+}
+
+/* Linhas de tela bem fracas: dá o clima de vídeo/monitor. */
+.fundo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: repeating-linear-gradient(transparent 0 2px, rgb(255 255 255 / 0.025) 2px 3px);
+  pointer-events: none;
+}
+
+/* Cantos de visor de câmera. */
+.visor {
+  position: absolute;
+  inset: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+  pointer-events: none;
+}
+
+.visor span {
+  position: absolute;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0 solid rgb(255 255 255 / 0.35);
+}
+
+.visor span:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.visor span:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+.visor span:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+
+.visor span:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  --respiro: clamp(2rem, 5vw, 5rem);
+
+  display: grid;
+  grid-template-columns: 6fr 5fr; /* janela | texto */
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  width: min(1400px, 100% - 2 * var(--respiro));
+  margin-inline: auto;
+}
+
+/* ---------- Texto ---------- */
+
+.rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgb(214 51 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(10 10 15 / 0.5);
+  font-family: var(--fonte-titulo);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cor-texto);
+}
+
+.ponto {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--cor-magenta);
+  box-shadow: 0 0 10px var(--cor-magenta);
+}
+
+.chamada {
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.texto {
+  max-width: 32rem;
+  margin: 1.25rem 0 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--cor-texto-suave);
+}
+
+.texto strong {
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+/* Botão magnético (Apito): o visual vem do componente, aqui só o espaço e a seta. */
+.botao {
+  margin-top: 2rem;
+}
+
+.seta {
+  transition: translate 0.2s ease;
+}
+
+.botao:hover .seta {
+  translate: 4px 0;
+}
+
+.emBreve {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 2rem 0 0;
+  font-family: var(--fonte-titulo);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+}
+
+.somenteLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Janela de changelog ---------- */
+
+.janelaArea {
+  order: -1; /* no desktop a janela vem antes (esquerda) */
+  perspective: 1200px;
+}
+
+.janela {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(123 47 247 / 0.45);
+  border-radius: 14px;
+  background: rgb(14 10 24 / 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 30px 80px rgb(0 0 0 / 0.55),
+    0 0 60px rgb(123 47 247 / 0.18);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.4s var(--ease-saida),
+    border-color 0.3s ease;
+}
+
+/* Brilho magenta que segue o cursor. */
+.janela::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    380px circle at var(--px, 50%) var(--py, 0%),
+    rgb(214 51 255 / 0.14),
+    transparent 60%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.janela:hover {
+  border-color: rgb(214 51 255 / 0.6);
+}
+
+.janela:hover::after {
+  opacity: 1;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid rgb(123 47 247 / 0.25);
+  background: rgb(255 255 255 / 0.02);
+}
+
+.bolinhas {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.bolinhas i {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.bolinhas i:first-child {
+  background: var(--cor-magenta);
+}
+
+.arquivo {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.8125rem;
+  color: var(--cor-texto-suave);
+}
+
+.corpo {
+  padding: 1.5rem 1.5rem 0.5rem;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+.versaoAtual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.tag {
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  background: var(--gradiente);
+  font-size: 0.875rem;
+}
+
+.status {
+  margin-left: auto;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgb(214 51 255 / 0.4);
+  border-radius: 999px;
+  font-family: var(--fonte-texto);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-magenta);
+}
+
+.mudancas {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--cor-texto);
+}
+
+.mudancas li {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.mais {
+  font-weight: 700;
+  color: var(--cor-magenta);
+}
+
+.rotulo {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(184 184 196 / 0.7);
+}
+
+.proximas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proximas li {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.03);
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.proximas li span {
+  color: rgb(214 51 255 / 0.75);
+}
+
+.proximas li:hover {
+  border-color: rgb(214 51 255 / 0.45);
+  color: var(--cor-texto);
+}
+
+/* ---------- Barra de progresso até a v1.0 ---------- */
+
+.progresso {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.trilho {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.preenchido {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 11%; /* v0.1 de v1.0 */
+  border-radius: inherit;
+  background: var(--gradiente);
+  box-shadow: 0 0 12px rgb(214 51 255 / 0.6);
+  transform-origin: left;
+}
+
+/* A bolinha na ponta: "você está aqui". */
+.preenchido::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cor-texto);
+  box-shadow: 0 0 0 4px rgb(214 51 255 / 0.35);
+  translate: 0 -50%;
+}
+
+.marcos {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+.marcos strong {
+  color: var(--cor-magenta);
+}
+
+/* ---------- Animações ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ponto {
+    animation: gravando 1.6s ease-in-out infinite;
+  }
+
+  /* As linhas do changelog "aparecem digitadas", uma depois da outra, quando a janela entra. */
+  .mudancas li,
+  .proximas li {
+    opacity: 0;
+    translate: -10px 0;
+    transition:
+      opacity 0.5s var(--ease-saida),
+      translate 0.5s var(--ease-saida),
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .mudancas li {
+    transition-delay: calc(0.6s + var(--n) * 140ms), calc(0.6s + var(--n) * 140ms), 0s, 0s;
+  }
+
+  .proximas li {
+    transition-delay: calc(1.2s + var(--n) * 70ms), calc(1.2s + var(--n) * 70ms), 0s, 0s;
+  }
+
+  .janelaArea[data-visivel] .mudancas li,
+  .janelaArea[data-visivel] .proximas li {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* Cursor piscando no fim da última linha, como num editor. */
+  .mudancas li:last-child::after {
+    content: '';
+    width: 0.55em;
+    height: 1.15em;
+    margin-left: -0.35rem;
+    background: var(--cor-magenta);
+    animation: piscar 1s steps(1) infinite;
+  }
+
+  /* A barra enche até a v0.1 depois que as linhas aparecem. */
+  .preenchido {
+    transform: scaleX(0);
+    transition: transform 1s var(--ease-saida) 1.6s;
+  }
+
+  .janelaArea[data-visivel] .preenchido {
+    transform: scaleX(1);
+  }
+
+  .preenchido::after {
+    animation: pulsar-ponto 2s ease-in-out infinite;
+  }
+
+  /* O status "em produção" respira. */
+  .status {
+    animation: respirar-status 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes gravando {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulsar-ponto {
+  50% {
+    box-shadow: 0 0 0 8px rgb(214 51 255 / 0.12);
+  }
+}
+
+@keyframes respirar-status {
+  50% {
+    border-color: rgb(214 51 255 / 0.9);
+    box-shadow: 0 0 14px rgb(214 51 255 / 0.35);
+  }
+}
+
+/* ---------- Responsivo ---------- */
+
+/* Tablet e celular: uma coluna, texto em cima e a janela embaixo. */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .janelaArea {
+    order: 0; /* no celular o texto vem primeiro e a janela embaixo */
+    width: min(100%, 36rem);
+  }
+
+  .fundo::before {
+    background:
+      linear-gradient(var(--cor-fundo), transparent 18%, transparent 80%, var(--cor-fundo)),
+      rgb(10 10 15 / 0.78);
+  }
+
+  .visor {
+    display: none;
+  }
+}
+
+@media (max-width: 549px) {
+  .container {
+    --respiro: 1.5rem;
+  }
+
+  .texto {
+    font-size: 0.9375rem;
+  }
+
+  .corpo {
+    padding: 1.25rem 1.1rem 0.25rem;
+  }
+
+  .progresso {
+    padding: 1.1rem 1.1rem 1.25rem;
+  }
+
+  .mudancas {
+    font-size: 0.8125rem;
+  }
+
+  .versaoAtual {
+    font-size: 1rem;
+  }
+}

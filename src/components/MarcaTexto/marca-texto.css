@@ -1,0 +1,57 @@
+/* Marca-texto: a tinta (svg) fica numa camada por trás das letras.
+   O componente desenha e anima os traços; aqui só fica onde cada coisa mora. */
+
+.tr-marca-texto {
+  position: relative;
+  isolation: isolate; /* a tinta vai para trás do texto, mas não para trás do fundo da seção */
+}
+
+.tr-marca-texto__tinta {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.tr-marca-texto__traco {
+  position: absolute;
+  overflow: visible;
+}
+
+/* O <mark> do navegador vem amarelo: aqui quem pinta é a caneta. */
+.tr-marca-texto__trecho {
+  /* Sem fundo, o Chrome trata o <mark> como caixa "invisível" e mede palavra por palavra,
+     o que quebrava a caneta em pedacinhos. position: relative faz ele medir a linha inteira. */
+  position: relative;
+  background: none;
+  color: var(--tr-marca-texto-letra, inherit);
+}
+
+/* Fundo escuro: a letra fica escura só até onde a caneta já passou (--tr-marca-texto-x). */
+.tr-marca-texto--escuro.tr-marca-texto--marca .tr-marca-texto__trecho .tr-marca-texto__palavra {
+  background-image: linear-gradient(
+    90deg,
+    var(--tr-marca-texto-letra-tinta, #0a0a0f) var(--tr-marca-texto-x, -1px),
+    var(--tr-marca-texto-letra, #fff) var(--tr-marca-texto-x, -1px)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Palavras aparecendo uma a uma antes da caneta (só nos gatilhos "aparecer" e "montar"). */
+.tr-marca-texto--revela[data-fase='espera'] .tr-marca-texto__palavra {
+  opacity: 0;
+}
+
+.tr-marca-texto--revela[data-fase='revelando'] .tr-marca-texto__palavra {
+  animation: tr-marca-texto-aparece calc(320ms / var(--tr-marca-texto-vel, 1)) ease-out both;
+  animation-delay: calc(var(--tr-marca-texto-i, 0) * 35ms / var(--tr-marca-texto-vel, 1));
+}
+
+@keyframes tr-marca-texto-aparece {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
