@@ -4,6 +4,7 @@ import Loader from './components/Loader/Loader'
 import PatchNotes from './components/PatchNotes/PatchNotes'
 import Projetos from './components/Projetos/Projetos'
 import Sobre from './components/Sobre/Sobre'
+import Trajetoria from './components/Trajetoria/Trajetoria'
 import { useRevelarAoRolar } from './hooks/useRevelarAoRolar'
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
         <Projetos />
         <Sobre />
         <PatchNotes />
+        <Trajetoria />
       </main>
     </>
   )

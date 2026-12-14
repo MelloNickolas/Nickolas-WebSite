@@ -1,0 +1,901 @@
+/* Jiboia: a linha (SVG) fica atrás da lista; cada marco é uma grade de 3 colunas
+   (data | trilho da linha | cartão), espelhada nos marcos da esquerda. Com um lado só
+   (celular), a grade vira trilho | cartão e a data entra no cartão. */
+
+.tr-jiboia {
+  --tr-trilho: 3.5rem;
+  --tr-no: 1.05rem;
+  --tr-no-topo: 1.45rem; /* altura do nó: alinhado com o topo do cartão */
+  --tr-vao: clamp(1rem, 3vw, 2.5rem);
+
+  position: relative;
+}
+
+.tr-jiboia--direita {
+  --tr-trilho: 1.75rem;
+  --tr-vao: 0.9rem;
+}
+
+.tr-jiboia__cabeca {
+  margin-bottom: 2rem;
+}
+
+.tr-jiboia__corpo {
+  position: relative;
+}
+
+/* ---------- Selo "3 de 9 marcos" (gruda no topo enquanto a linha passa) ---------- */
+
+.tr-jiboia__selo-trilho {
+  position: sticky;
+  top: 5.75rem; /* abaixo da barra de abas, que também gruda, com folga */
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+  margin: 1.5rem 0 1.25rem;
+  pointer-events: none;
+}
+
+.tr-jiboia--direita .tr-jiboia__selo-trilho {
+  justify-content: flex-end;
+}
+
+.tr-jiboia__selo {
+  margin: 0;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid rgb(214 51 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(13 10 22 / 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.8125rem;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+/* número e texto alinhados pelo meio (o número rola dentro de uma janelinha) */
+.tr-jiboia__selo-visual {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.tr-jiboia__num {
+  display: inline-grid;
+  height: 1.25em;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.25em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tr-jiboia__num,
+.tr-jiboia__dig {
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.tr-jiboia__dig {
+  grid-area: 1 / 1;
+}
+
+.tr-jiboia__dig.is-entrando.is-sobe {
+  animation: tr-jiboia-entra-baixo 0.35s var(--ease-saida) both;
+}
+
+.tr-jiboia__dig.is-entrando.is-desce {
+  animation: tr-jiboia-entra-cima 0.35s var(--ease-saida) both;
+}
+
+.tr-jiboia__dig.is-saindo.is-sobe {
+  animation: tr-jiboia-sai-cima 0.35s var(--ease-saida) both;
+}
+
+.tr-jiboia__dig.is-saindo.is-desce {
+  animation: tr-jiboia-sai-baixo 0.35s var(--ease-saida) both;
+}
+
+.tr-jiboia__oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Linha ---------- */
+
+.tr-jiboia__svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tr-jiboia__guia,
+.tr-jiboia__tinta {
+  fill: none;
+  stroke-width: var(--tr-espessura);
+  stroke-linecap: round;
+}
+
+.tr-jiboia__guia {
+  stroke: rgb(255 255 255 / 0.16);
+  stroke-dasharray: 1 8;
+}
+
+.tr-jiboia__tinta {
+  stroke: var(--tr-cor);
+  filter: drop-shadow(0 0 6px var(--tr-cor));
+}
+
+/* a ponta acesa que vai na frente da tinta */
+.tr-jiboia__ponta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 4px rgb(214 51 255 / 0.35),
+    0 0 22px 6px var(--tr-cor);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+/* ---------- Marcos ---------- */
+
+.tr-jiboia__lista {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(2.25rem, 4vw, 3.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tr-jiboia__marco {
+  display: grid;
+  grid-template-columns: 1fr var(--tr-trilho) 1fr;
+  column-gap: var(--tr-vao);
+  align-items: start;
+}
+
+.tr-jiboia--direita .tr-jiboia__marco {
+  grid-template-columns: var(--tr-trilho) 1fr;
+}
+
+.tr-jiboia__no,
+.tr-jiboia__cartao,
+.tr-jiboia__data--lado {
+  grid-row: 2;
+}
+
+.tr-jiboia__no {
+  grid-column: 2;
+}
+
+.tr-jiboia__marco--direita .tr-jiboia__data--lado {
+  grid-column: 1;
+  justify-self: end;
+  text-align: right;
+}
+
+.tr-jiboia__marco--direita .tr-jiboia__cartao {
+  grid-column: 3;
+}
+
+.tr-jiboia__marco--esquerda .tr-jiboia__cartao {
+  grid-column: 1;
+}
+
+.tr-jiboia__marco--esquerda .tr-jiboia__data--lado {
+  grid-column: 3;
+  justify-self: start;
+}
+
+.tr-jiboia--direita .tr-jiboia__no {
+  grid-column: 1;
+}
+
+.tr-jiboia--direita .tr-jiboia__cartao {
+  grid-column: 2;
+}
+
+.tr-jiboia--direita .tr-jiboia__data--lado,
+.tr-jiboia__data--dentro {
+  display: none;
+}
+
+.tr-jiboia--direita .tr-jiboia__data--dentro {
+  display: block;
+}
+
+/* data ao lado do nó */
+.tr-jiboia__data {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+.tr-jiboia__data--lado {
+  margin-top: calc(var(--tr-no-topo) - 0.2rem);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  transition:
+    color 0.4s ease,
+    opacity 0.5s ease;
+}
+
+.tr-jiboia__marco[data-aceso='true'] .tr-jiboia__data--lado {
+  color: var(--cor-texto);
+}
+
+.tr-jiboia__data--dentro {
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+/* o nó: vazio até a tinta chegar; aí salta, enche e solta um anel */
+.tr-jiboia__no {
+  position: relative;
+  justify-self: center;
+  width: var(--tr-no);
+  height: var(--tr-no);
+  margin-top: var(--tr-no-topo);
+  border: 2px solid rgb(255 255 255 / 0.28);
+  border-radius: 50%;
+  background: var(--cor-fundo);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tr-jiboia__no::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--tr-cor);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.tr-jiboia__marco[data-aceso='true'] .tr-jiboia__no {
+  border-color: var(--tr-cor);
+  background: var(--tr-cor);
+  box-shadow:
+    0 0 0 4px rgb(214 51 255 / 0.18),
+    0 0 18px var(--tr-cor);
+}
+
+.tr-jiboia__marco--em-breve .tr-jiboia__no {
+  border-style: dashed;
+}
+
+.tr-jiboia__marco--em-breve[data-aceso='true'] .tr-jiboia__no {
+  background: var(--cor-fundo);
+}
+
+/* ---------- Cartão ---------- */
+
+.tr-jiboia__cartao {
+  --tr-entrada: 28px;
+
+  position: relative;
+  min-width: 0;
+  padding: var(--tr-pad-y) var(--tr-pad-x) 1.3rem;
+  overflow: hidden;
+  /* cor sólida do cartão: experiência puxa para o magenta, formação para o azul-violeta */
+  --tr-cartao-fundo: #1d0c24;
+  --tr-cartao-borda: rgb(214 51 255 / 0.32);
+  --tr-capa-escura: #2a0f35;
+
+  border: 1px solid var(--tr-cartao-borda);
+  border-radius: 1rem;
+  background: var(--tr-cartao-fundo);
+  box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.9);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s var(--ease-saida),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tr-jiboia__marco--esquerda .tr-jiboia__cartao {
+  --tr-entrada: -28px;
+}
+
+.tr-jiboia__marco[data-categoria='Formação'] .tr-jiboia__cartao {
+  --tr-cartao-fundo: #10122d;
+  --tr-cartao-borda: rgb(120 110 255 / 0.38);
+  --tr-capa-escura: #1b1c47;
+}
+
+/* faixa fina no topo do cartão: magenta para experiência, roxo para formação */
+.tr-jiboia__cartao::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--gradiente);
+  opacity: 0.8;
+}
+
+.tr-jiboia__marco[data-categoria='Formação'] .tr-jiboia__cartao::before {
+  background: linear-gradient(90deg, var(--cor-roxo), #a98bff);
+}
+
+.tr-jiboia__marco--em-breve .tr-jiboia__cartao {
+  border-style: dashed;
+}
+
+@media (hover: hover) {
+  .tr-jiboia__marco[data-aceso='true'] .tr-jiboia__cartao:hover {
+    transform: translateY(-4px);
+    border-color: rgb(214 51 255 / 0.6);
+    box-shadow:
+      0 24px 48px -28px rgb(0 0 0 / 0.9),
+      0 0 32px -8px rgb(214 51 255 / 0.35);
+  }
+}
+
+.tr-jiboia__categoria {
+  margin: 0 0 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cor-magenta);
+}
+
+.tr-jiboia__marco[data-categoria='Formação'] .tr-jiboia__categoria {
+  color: #b9a1ff;
+}
+
+.tr-jiboia__topo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tr-jiboia__icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.7rem;
+  background: rgb(123 47 247 / 0.2);
+  color: var(--cor-magenta);
+}
+
+.tr-jiboia__marco[data-categoria='Formação'] .tr-jiboia__icone {
+  color: #b9a1ff;
+}
+
+.tr-jiboia__icone svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tr-jiboia__indice {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+}
+
+.tr-jiboia__nome {
+  min-width: 0;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.25;
+}
+
+.tr-jiboia__etiqueta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgb(214 51 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(214 51 255 / 0.12);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-magenta);
+}
+
+.tr-jiboia__marco--agora .tr-jiboia__etiqueta::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.tr-jiboia__marco--em-breve .tr-jiboia__etiqueta {
+  border-color: rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.05);
+  color: var(--cor-texto-suave);
+}
+
+.tr-jiboia__texto {
+  margin: 0.8rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--cor-texto-suave);
+}
+
+.tr-jiboia__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tr-jiboia__tags li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgb(123 47 247 / 0.38);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: #dccbff;
+}
+
+.tr-jiboia__link {
+  display: inline-flex;
+  margin-top: 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cor-magenta);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.tr-jiboia__link:hover {
+  text-decoration: underline;
+}
+
+.tr-jiboia__link:focus-visible {
+  outline: 2px solid var(--cor-magenta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Faixa de ano ---------- */
+
+.tr-jiboia__ano {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  margin: 0 0 clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.tr-jiboia__ano::before,
+.tr-jiboia__ano::after {
+  content: '';
+  grid-row: 1;
+  height: 1px;
+  opacity: 0.35;
+  transform: scaleX(0.35);
+  transition:
+    transform 0.7s var(--ease-saida),
+    opacity 0.5s ease;
+}
+
+.tr-jiboia__ano::before {
+  grid-column: 1;
+  background: linear-gradient(to left, var(--cor-magenta), transparent);
+  transform-origin: right;
+}
+
+.tr-jiboia__ano::after {
+  grid-column: 3;
+  background: linear-gradient(to right, var(--cor-magenta), transparent);
+  transform-origin: left;
+}
+
+.tr-jiboia--direita .tr-jiboia__ano::before {
+  display: none;
+}
+
+.tr-jiboia--direita .tr-jiboia__ano::after {
+  grid-column: 2;
+}
+
+.tr-jiboia__ano-rotulo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid rgb(214 51 255 / 0.35);
+  border-radius: 999px;
+  background: var(--cor-fundo);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cor-texto-suave);
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tr-jiboia--direita .tr-jiboia__ano-rotulo {
+  grid-column: 1;
+  padding-inline: 0.7rem;
+  font-size: 0.875rem;
+}
+
+.tr-jiboia__ano[data-aceso='true']::before,
+.tr-jiboia__ano[data-aceso='true']::after {
+  opacity: 0.9;
+  transform: scaleX(1);
+}
+
+.tr-jiboia__ano[data-aceso='true'] .tr-jiboia__ano-rotulo {
+  border-color: transparent;
+  background: var(--cor-magenta);
+  color: #fff;
+  box-shadow: 0 0 28px rgb(214 51 255 / 0.5);
+}
+
+/* ---------- Fim ---------- */
+
+.tr-jiboia__fim {
+  position: relative;
+  z-index: 1;
+  margin: 2.75rem 0 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 600;
+  text-align: center;
+  color: var(--cor-texto-suave);
+  transition:
+    color 0.4s ease,
+    text-shadow 0.4s ease;
+}
+
+.tr-jiboia--direita .tr-jiboia__fim {
+  padding-left: calc(var(--tr-trilho) + var(--tr-vao));
+  text-align: left;
+}
+
+.tr-jiboia__fim[data-aceso='true'] {
+  color: var(--cor-texto);
+  text-shadow: 0 0 24px rgb(214 51 255 / 0.6);
+}
+
+/* ---------- Movimento (só com JS: sem ele, tudo aparece aceso) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .tr-jiboia[data-pronto]:not(.is-reduzido) .tr-jiboia__marco[data-aceso='false'] .tr-jiboia__cartao {
+    opacity: 0;
+    transform: translateX(var(--tr-entrada)) scale(0.97);
+  }
+
+  .tr-jiboia[data-pronto]:not(.is-reduzido) .tr-jiboia__marco[data-aceso='false'] .tr-jiboia__data--lado {
+    opacity: 0.35;
+  }
+
+  .tr-jiboia__marco[data-aceso='true'] .tr-jiboia__no {
+    animation: tr-jiboia-salto 0.5s var(--ease-saida);
+  }
+
+  .tr-jiboia__marco[data-aceso='true'] .tr-jiboia__no::after {
+    animation: tr-jiboia-anel 0.9s ease-out;
+  }
+
+  /* o que está acontecendo agora fica pulsando */
+  .tr-jiboia__marco--agora[data-aceso='true'] .tr-jiboia__no::after {
+    animation: tr-jiboia-anel 1.8s ease-out infinite;
+  }
+
+  .tr-jiboia__ano[data-aceso='true'] .tr-jiboia__ano-rotulo {
+    animation: tr-jiboia-salto 0.5s var(--ease-saida);
+  }
+}
+
+@keyframes tr-jiboia-salto {
+  40% {
+    transform: scale(1.45);
+  }
+}
+
+@keyframes tr-jiboia-anel {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@keyframes tr-jiboia-entra-baixo {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes tr-jiboia-entra-cima {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes tr-jiboia-sai-cima {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes tr-jiboia-sai-baixo {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-jiboia__ponta,
+  .tr-jiboia__cartao,
+  .tr-jiboia__ano::before,
+  .tr-jiboia__ano::after {
+    transition: none;
+  }
+}
+
+/* cargo, curso ou instituição (adaptação do portfólio) */
+.tr-jiboia__subtitulo {
+  margin: 0.6rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #dccbff;
+}
+
+.tr-jiboia__subtitulo + .tr-jiboia__texto {
+  margin-top: 0.45rem;
+}
+
+/* ---------- Capa com a logo (adaptação do portfólio) ---------- */
+
+/* a capa encosta nas bordas do cartão: as margens negativas desfazem o padding */
+.tr-jiboia__cartao {
+  --tr-pad-y: 1.2rem;
+  --tr-pad-x: 1.35rem;
+}
+
+.tr-jiboia__cartao--capa::before {
+  display: none; /* a faixa da categoria passa para a base da capa */
+}
+
+.tr-jiboia__capa {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 10rem; /* altura fixa para todas as capas, seja qual for o logo */
+  margin: calc(-1 * var(--tr-pad-y)) calc(-1 * var(--tr-pad-x)) 1.1rem;
+  padding: 1.5rem;
+  border-bottom: 2px solid var(--cor-magenta);
+}
+
+.tr-jiboia__marco[data-categoria='Formação'] .tr-jiboia__capa {
+  border-bottom-color: var(--cor-roxo);
+}
+
+/* logos escuros ou coloridos precisam de fundo claro para aparecer */
+.tr-jiboia__capa--claro {
+  background: #fff;
+}
+
+.tr-jiboia__capa--escuro {
+  background: var(--tr-capa-escura);
+}
+
+.tr-jiboia__capa img {
+  width: auto;
+  height: 100%;
+  max-width: 64%; /* logos largos (só texto) não encostam nas bordas */
+  max-height: 5.5rem;
+  object-fit: contain;
+  transition: transform 0.5s var(--ease-saida);
+}
+
+@media (hover: hover) {
+  .tr-jiboia__marco[data-aceso='true'] .tr-jiboia__cartao:hover .tr-jiboia__capa img {
+    transform: scale(1.06);
+  }
+}
+
+/* "agora" no canto da capa */
+.tr-jiboia__capa .tr-jiboia__etiqueta {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  border-color: rgb(214 51 255 / 0.5);
+  background: rgb(18 10 32 / 0.88);
+}
+
+.tr-jiboia__marco--em-breve .tr-jiboia__capa .tr-jiboia__etiqueta {
+  color: #fff;
+}
+
+/* ---------- Marco de destaque (fundação da Nebula) ---------- */
+
+@property --tr-giro {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.tr-jiboia__marco--destaque .tr-jiboia__cartao {
+  --tr-pad-y: 1.6rem;
+  --tr-pad-x: 1.6rem;
+
+  padding: var(--tr-pad-y) var(--tr-pad-x) 1.5rem;
+  border: 1.5px solid transparent;
+  /* borda em degradê que gira devagar em volta do cartão */
+  background:
+    linear-gradient(var(--tr-cartao-fundo), var(--tr-cartao-fundo)) padding-box,
+    conic-gradient(
+        from var(--tr-giro),
+        var(--cor-magenta),
+        var(--cor-roxo),
+        rgb(123 47 247 / 0.15),
+        rgb(214 51 255 / 0.15),
+        var(--cor-magenta)
+      )
+      border-box;
+  box-shadow:
+    0 30px 60px -30px rgb(0 0 0 / 0.9),
+    0 0 60px -18px rgb(214 51 255 / 0.55);
+}
+
+.tr-jiboia__marco--destaque .tr-jiboia__cartao::before {
+  display: none;
+}
+
+.tr-jiboia__destaque-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cor-magenta);
+}
+
+.tr-jiboia__destaque-rotulo::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--cor-magenta);
+  box-shadow: 0 0 10px var(--cor-magenta);
+}
+
+.tr-jiboia__marco--destaque .tr-jiboia__capa {
+  margin-bottom: 1.4rem;
+  border-bottom: 0;
+}
+
+.tr-jiboia__marco--destaque .tr-jiboia__capa img {
+  max-height: 7rem;
+}
+
+.tr-jiboia__marco--destaque .tr-jiboia__nome {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+}
+
+.tr-jiboia__marco--destaque .tr-jiboia__subtitulo {
+  font-size: 0.9375rem;
+}
+
+.tr-jiboia__marco--destaque .tr-jiboia__texto {
+  font-size: 1rem;
+  color: #d4d0e0;
+}
+
+/* o nó da fundação é maior e fica sempre brilhando */
+.tr-jiboia__marco--destaque .tr-jiboia__no {
+  --tr-no: 1.5rem;
+
+  margin-top: calc(var(--tr-no-topo) - 0.2rem);
+}
+
+.tr-jiboia__numeros {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--cor-divisor);
+}
+
+.tr-jiboia__numeros div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.15rem;
+}
+
+.tr-jiboia__numeros dd {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cor-magenta);
+}
+
+.tr-jiboia__numeros dt {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--cor-texto-suave);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tr-jiboia__marco--destaque .tr-jiboia__cartao {
+    animation: tr-jiboia-giro 6s linear infinite;
+  }
+
+  .tr-jiboia__marco--destaque[data-aceso='true'] .tr-jiboia__no::after {
+    animation: tr-jiboia-anel 1.8s ease-out infinite;
+  }
+}
+
+@keyframes tr-jiboia-giro {
+  to {
+    --tr-giro: 360deg;
+  }
+}
+
+/* no destaque, o rótulo "Fundação" já faz o papel da categoria */
+.tr-jiboia__marco--destaque .tr-jiboia__categoria {
+  display: none;
+}
+
+/* celular: o destaque fica mais compacto */
+.tr-jiboia--direita .tr-jiboia__marco--destaque .tr-jiboia__cartao {
+  --tr-pad-y: 1.25rem;
+  --tr-pad-x: 1.15rem;
+}
+
+.tr-jiboia--direita .tr-jiboia__capa {
+  height: 8rem;
+}
+
+.tr-jiboia--direita .tr-jiboia__marco--destaque .tr-jiboia__texto {
+  font-size: 0.9375rem;
+}

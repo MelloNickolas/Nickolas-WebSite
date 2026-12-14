@@ -1,0 +1,113 @@
+/* Cipó: a pílula fica atrás das abas e anda pelas distâncias até as bordas do trilho
+   (--tr-cipo-e e --tr-cipo-d). A borda da frente anda primeiro e a de trás vem depois:
+   é isso que faz a pílula "esticar" no caminho. */
+
+.tr-cipo {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 0.3rem;
+  border-radius: 999px;
+}
+
+.tr-cipo--escuro {
+  border: 1px solid rgb(123 47 247 / 0.35);
+  background: rgb(20 14 34 / 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.tr-cipo--claro {
+  background: rgb(255 255 255 / 0.9);
+}
+
+.tr-cipo--contorno {
+  border: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.tr-cipo__trilho {
+  position: relative;
+  display: flex;
+}
+
+.tr-cipo__pilula {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--tr-cipo-e);
+  right: var(--tr-cipo-d);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.09);
+  opacity: 0;
+  pointer-events: none;
+  /* indo para a direita: a borda direita sai na frente */
+  transition:
+    right 0.32s var(--ease-saida, ease-out),
+    left 0.32s var(--ease-saida, ease-out) 0.08s,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.2s ease;
+}
+
+/* voltando para a esquerda: a borda esquerda sai na frente */
+.tr-cipo__pilula.is-volta {
+  transition:
+    left 0.32s var(--ease-saida, ease-out),
+    right 0.32s var(--ease-saida, ease-out) 0.08s,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.tr-cipo__pilula.is-direta {
+  transition: none;
+}
+
+.tr-cipo__pilula.is-visivel {
+  opacity: 1;
+}
+
+/* em cima da aba ativa, a pílula ganha a cor de destaque */
+.tr-cipo__pilula.is-ativa {
+  background: var(--tr-cor);
+  box-shadow: 0 0 22px rgb(214 51 255 / 0.35);
+}
+
+.tr-cipo__aba {
+  position: relative;
+  z-index: 1;
+  min-height: 2.5rem;
+  padding: 0 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-family: var(--fonte-titulo);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tr-cipo--g .tr-cipo__aba {
+  min-height: 2.875rem;
+  padding: 0 1.5rem;
+  font-size: 1rem;
+}
+
+.tr-cipo__aba:hover,
+.tr-cipo__aba.is-ativa {
+  color: var(--cor-texto);
+}
+
+.tr-cipo__aba:focus-visible {
+  outline: 2px solid var(--cor-magenta);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-cipo__pilula,
+  .tr-cipo__pilula.is-volta {
+    transition: opacity 0.2s ease;
+  }
+}

@@ -7,7 +7,7 @@ const links = [
   { href: '#projetos', texto: 'Projetos' },
   { href: '#sobre', texto: 'Sobre' },
   { href: '#patch-notes', texto: 'Patch Notes' },
-  { href: '#experiencia', texto: 'Experiência' },
+  { href: '#trajetoria', texto: 'Trajetória' },
   { href: '#contato', texto: 'Contato' },
 ]
 
