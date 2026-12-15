@@ -1,0 +1,442 @@
+/*!
+ * UI Trem · Painéis expansíveis (Fole). CSS escrito para este portfólio, nas cores da Nebula.
+ * Termos: https://ui-trem.vercel.app/licenca · Cópia registrada: UT-RFD9-37E9
+ */
+
+/* Os tamanhos de dentro são em "em": seguem o tamanho de fonte da fileira, que já passa
+   pela escala do site (75% no celular). */
+.tr-fole {
+  display: flex;
+  gap: 0.75em;
+  height: var(--tr-altura);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: max(var(--fonte-minima), calc(1rem * var(--escala-fonte)));
+
+  /* pilha: altura da faixa fechada e quanto o painel aberto cresce além dela */
+  --tr-faixa-pilha: 4em;
+  --tr-extra-pilha: 27em;
+}
+
+.tr-fole[data-modo='pilha'] {
+  flex-direction: column;
+  height: auto;
+}
+
+/* ---------- Painel ---------- */
+
+.tr-fole__painel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(140 82 255 / 0.22);
+  border-radius: 1.25em;
+  background: #1a0630;
+  isolation: isolate;
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.tr-fole[data-modo='pilha'] .tr-fole__painel {
+  flex: none;
+  height: var(--tr-faixa-pilha);
+}
+
+.tr-fole__painel[data-estado='aberto'] {
+  border-color: rgb(140 82 255 / 0.6);
+  box-shadow: 0 30px 70px -30px rgb(94 23 235 / 0.75);
+}
+
+/* ---------- Capa (imagem) ---------- */
+
+.tr-fole__capa {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.tr-fole__capa-in {
+  position: absolute;
+  inset: -14px;
+  background-color: #1a0630;
+  background-position: center 42%;
+  background-size: cover;
+  filter: grayscale(0.55) brightness(0.42);
+  transition: filter 0.6s ease;
+  will-change: transform;
+}
+
+.tr-fole__painel[data-estado='aberto'] .tr-fole__capa-in {
+  filter: none;
+}
+
+.tr-fole__painel[data-estado='fechado']:hover .tr-fole__capa-in {
+  filter: grayscale(0.2) brightness(0.62);
+}
+
+/* véu roxo nas faixas fechadas, para o título em pé ficar legível */
+.tr-fole__veu {
+  position: absolute;
+  inset: 0;
+  background: rgb(15 0 26 / 0.4);
+  transition: opacity 0.5s ease;
+}
+
+/* no aberto: degradê roxo de baixo para cima, para o texto ler bem e a imagem aparecer em cima */
+.tr-fole__capa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    #1a0630 0%,
+    rgb(26 6 48 / 0.92) 18%,
+    rgb(26 6 48 / 0.6) 36%,
+    rgb(26 6 48 / 0) 58%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.tr-fole__painel[data-estado='aberto'] .tr-fole__capa::after {
+  opacity: 1;
+}
+
+.tr-fole__painel[data-estado='aberto'] .tr-fole__veu {
+  opacity: 0;
+}
+
+/* ---------- Cabeça (o botão que abre) ---------- */
+
+.tr-fole__cabeca {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tr-fole__painel[data-estado='aberto'] .tr-fole__cabeca {
+  cursor: default;
+}
+
+.tr-fole__cabeca:focus-visible {
+  outline: 2px solid var(--tr-destaque);
+  outline-offset: -5px;
+}
+
+.tr-fole__num {
+  position: absolute;
+  top: 1.25em;
+  left: var(--tr-meio, 1.5em);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgb(255 255 255 / 0.65);
+  transform: translateX(-50%);
+  transition: color 0.3s ease;
+}
+
+.tr-fole__painel:hover .tr-fole__num,
+.tr-fole__painel[data-estado='aberto'] .tr-fole__num {
+  color: var(--tr-destaque);
+}
+
+.tr-fole__painel[data-estado='aberto'] .tr-fole__num {
+  left: 2.2em;
+  transform: none;
+}
+
+/* fechado: título em pé, lido de baixo para cima */
+.tr-fole__titulo {
+  position: absolute;
+  bottom: 1.5em;
+  left: var(--tr-meio, 1.5em);
+  font-family: var(--fonte-titulo);
+  font-size: 1.05em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.tr-fole__nome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.tr-fole__ponto {
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--tr-tinta);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.08);
+}
+
+/* aberto: título deitado, grande, logo acima do pé */
+.tr-fole__painel[data-estado='aberto'] .tr-fole__titulo {
+  bottom: calc(var(--tr-pe, 8em) + 1.75em + 0.55em);
+  left: 1.75em;
+  max-width: calc(var(--tr-largo, 30em) - 3.5em);
+  font-size: clamp(1.3em, 1.7vw, 1.7em);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: normal;
+  writing-mode: horizontal-tb;
+  transform: none;
+}
+
+/* aberto: o nome ganha uma placa escura, para ler bem em cima de qualquer imagem */
+.tr-fole__painel[data-estado='aberto'] .tr-fole__nome {
+  text-shadow: 0 2px 14px rgb(15 0 26 / 0.7);
+}
+
+.tr-fole__painel[data-estado='aberto'] .tr-fole__ponto {
+  background: var(--tr-destaque);
+  box-shadow: 0 0 14px var(--tr-destaque);
+}
+
+/* ---------- Corpo (etiqueta, texto e botão) ---------- */
+
+.tr-fole__corpo {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--tr-largo, 100%);
+  padding: 1.1em 1.75em 1.75em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.tr-fole__painel[data-estado='aberto'] .tr-fole__corpo {
+  opacity: 1;
+  transition: opacity 0.35s ease 0.18s;
+}
+
+.tr-fole__painel[data-estado='aberto'] .tr-fole__marca,
+.tr-fole__painel[data-estado='aberto'] .tr-fole__pe {
+  pointer-events: auto;
+}
+
+.tr-fole__marca {
+  align-self: flex-end;
+}
+
+.tr-fole__etiqueta {
+  margin: 0;
+  padding: 0.4em 0.85em;
+  border: 1px solid rgb(140 82 255 / 0.45);
+  border-radius: 999px;
+  background: rgb(15 0 26 / 0.78);
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #e9defc;
+  backdrop-filter: blur(6px);
+}
+
+.tr-fole__pe {
+  display: grid;
+  justify-items: start;
+  gap: 0.7em;
+  max-width: 30em;
+}
+
+.tr-fole__texto {
+  margin: 0;
+  font-size: 0.85em;
+  line-height: 1.55;
+  color: #ddd3f2;
+}
+
+.tr-fole__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tr-fole__tags li {
+  padding: 0.25em 0.65em;
+  border: 1px solid rgb(140 82 255 / 0.32);
+  border-radius: 999px;
+  background: rgb(140 82 255 / 0.14);
+  font-size: 0.66em;
+  font-weight: 600;
+  color: #cdb8ff;
+}
+
+.tr-fole__acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  min-height: 2.75em;
+  padding: 0.3em 0.3em 0.3em 1.1em;
+  border: 0;
+  border-radius: 999px;
+  background: #f4efff;
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: #0f001a;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tr-fole__acao:hover {
+  background: #fff;
+}
+
+.tr-fole__acao:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.tr-fole__seta {
+  display: grid;
+  place-items: center;
+  width: 2.15em;
+  height: 2.15em;
+  border-radius: 50%;
+  background: #5e17eb;
+  color: #fff;
+}
+
+.tr-fole__seta svg {
+  display: block;
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  transition: transform 0.25s var(--ease-saida);
+}
+
+.tr-fole__acao:hover .tr-fole__seta svg {
+  transform: translate(2px, -2px) rotate(-45deg);
+}
+
+/* fio aceso embaixo do painel aberto */
+.tr-fole__fio {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  height: 3px;
+  background: var(--tr-destaque);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-saida);
+}
+
+.tr-fole__painel[data-estado='aberto'] .tr-fole__fio {
+  transform: scaleX(1);
+}
+
+/* ---------- Pilha (tela estreita) ---------- */
+
+.tr-fole[data-modo='pilha'] .tr-fole__titulo {
+  top: 2em;
+  bottom: auto;
+  left: 1.25em;
+  writing-mode: horizontal-tb;
+  transform: translateY(-50%);
+}
+
+.tr-fole[data-modo='pilha'] .tr-fole__num {
+  top: 2em;
+  right: 1.25em;
+  left: auto;
+  transform: translateY(-50%);
+}
+
+.tr-fole[data-modo='pilha'] .tr-fole__painel[data-estado='aberto'] .tr-fole__titulo {
+  top: auto;
+  bottom: calc(var(--tr-pe, 8em) + 1.25em + 0.5em);
+  font-size: 1.35em;
+  transform: none;
+}
+
+.tr-fole[data-modo='pilha'] .tr-fole__corpo {
+  width: 100%;
+  padding: 0.9em 1.25em 1.25em;
+}
+
+.tr-fole[data-modo='pilha'] .tr-fole__marca {
+  align-self: flex-start;
+}
+
+/* ---------- Movimento ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* o título entra de novo a cada troca: deitado ao abrir, em pé ao fechar */
+  .tr-fole__painel[data-estado='aberto'] .tr-fole__titulo {
+    animation: tr-fole-deitar 0.55s var(--ease-saida) 0.12s both;
+  }
+
+  .tr-fole__painel[data-estado='fechado'] .tr-fole__titulo {
+    animation: tr-fole-erguer 0.45s var(--ease-saida) both;
+  }
+
+  .tr-fole__painel[data-estado='aberto'] .tr-fole__pe {
+    animation: tr-fole-subir 0.5s var(--ease-saida) 0.2s both;
+  }
+}
+
+@keyframes tr-fole-deitar {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes tr-fole-erguer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tr-fole-subir {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-fole *,
+  .tr-fole {
+    transition: none !important;
+  }
+}

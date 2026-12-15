@@ -1,0 +1,353 @@
+/* Nebula: a seção com identidade própria, nas cores da empresa (não nas do portfólio).
+   Fundo #0f001a, roxo #5e17eb, roxo claro #8c52ff e branco. Cores sólidas, sem gradiente.
+   A troca do fundo preto para o da Nebula acontece no meio da faixa que vem antes. */
+.nebula {
+  --n-fundo: #0f001a;
+  --n-roxo: #5e17eb;
+  --n-lilas: #8c52ff;
+  --n-texto: #ddd3f2;
+
+  position: relative;
+  overflow: hidden;
+  border-top: 0 !important;
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(5rem, 9vw, 7.5rem);
+  background: var(--n-fundo);
+  color: #fff;
+}
+
+.ceu {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.container {
+  --respiro: clamp(2rem, 5vw, 5rem);
+
+  position: relative;
+  z-index: 1;
+  width: min(1280px, 100% - 2 * var(--respiro));
+  margin-inline: auto;
+}
+
+/* ---------- Topo: logo | texto ---------- */
+
+.topo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.chamada {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(140 82 255 / 0.45);
+  border-radius: 999px;
+  background: rgb(94 23 235 / 0.18);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: max(var(--fonte-minima), calc(0.78rem * var(--escala-fonte)));
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cdb8ff;
+}
+
+.antes {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: max(var(--fonte-minima), calc(clamp(1.25rem, 2vw, 1.75rem) * var(--escala-fonte)));
+  font-weight: 600;
+  line-height: 1;
+  color: var(--n-texto);
+}
+
+/* NEBULA gigante, com "sombras" sólidas empilhadas em roxo (efeito 3D sem gradiente) */
+.marca {
+  display: flex;
+  margin: 0.75rem 0 0;
+  font-family: var(--fonte-titulo);
+  font-size: max(var(--fonte-minima), calc(clamp(5.5rem, 8.6vw, 9rem) * var(--escala-fonte)));
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+}
+
+.letra {
+  display: inline-block;
+  color: #fff;
+  text-shadow:
+    0.035em 0.035em 0 var(--n-roxo),
+    0.07em 0.07em 0 rgb(94 23 235 / 0.45);
+  transition:
+    transform 0.35s var(--ease-saida),
+    color 0.25s ease;
+}
+
+/* passar o mouse numa letra faz ela pular e acender em lilás */
+.letra:hover {
+  color: var(--n-lilas);
+  transform: translateY(-0.12em) rotate(-4deg);
+}
+
+.descricao {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  font-size: max(var(--fonte-minima), calc(1.125rem * var(--escala-fonte)));
+  line-height: 1.65;
+  color: var(--n-texto);
+}
+
+.descricao strong {
+  color: #fff;
+}
+
+/* a palavra da missão que fica trocando */
+.missao {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.palavraMissao {
+  display: inline-block;
+  padding: 0 0.35em;
+  border-radius: 0.3em;
+  background: var(--n-roxo);
+  font-weight: 700;
+  color: #fff;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  max-width: 28rem;
+  margin: 2rem 0 0;
+}
+
+/* número em cima, rótulo embaixo; todos os números alinhados pelo topo */
+.numeros > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--n-roxo);
+}
+
+.numeros dd {
+  order: -1;
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: max(var(--fonte-minima), calc(clamp(1.6rem, 2.4vw, 2.1rem) * var(--escala-fonte)));
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.numeros dt {
+  font-size: max(var(--fonte-minima), calc(0.78rem * var(--escala-fonte)));
+  line-height: 1.35;
+  color: #b9a8dc;
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+}
+
+.rodape p {
+  margin: 0;
+  font-size: max(var(--fonte-minima), calc(0.9rem * var(--escala-fonte)));
+  color: #b9a8dc;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  background: var(--n-roxo);
+  font-weight: 700;
+  font-size: max(var(--fonte-minima), calc(0.95rem * var(--escala-fonte)));
+  color: #fff;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
+}
+
+.botao:hover {
+  background: var(--n-lilas);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 6px rgb(140 82 255 / 0.2);
+}
+
+.botao:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.botao svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+/* ---------- Logo 3D ---------- */
+
+.palco {
+  display: grid;
+  place-items: center;
+}
+
+.logo3d {
+  --rx: 0deg;
+  --ry: 0deg;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(22rem, 100%);
+  padding-block: 1rem;
+  perspective: 900px;
+}
+
+.flutua {
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease-saida);
+}
+
+/* a logo pura, como ela é: sem volume nem brilho por cima */
+.logo {
+  display: block;
+  width: min(16.5rem, 70vw);
+  height: auto;
+}
+
+/* ---------- Cards ---------- */
+
+.cabecaCases {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  margin-bottom: 1.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgb(140 82 255 / 0.25);
+}
+
+.cabecaCases h3 {
+  margin: 0;
+  font-size: max(var(--fonte-minima), calc(clamp(1.5rem, 2.4vw, 2rem) * var(--escala-fonte)));
+  font-weight: 700;
+}
+
+.cabecaCases p {
+  margin: 0;
+  font-size: max(var(--fonte-minima), calc(0.95rem * var(--escala-fonte)));
+  color: #b9a8dc;
+}
+
+.somenteLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Movimento ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* as letras de NEBULA sobem uma de cada vez quando a seção aparece */
+  .marca:not([data-visivel]) .letra {
+    opacity: 0;
+    transform: translateY(0.6em) rotate(6deg);
+  }
+
+  .marca[data-visivel] .letra {
+    transition:
+      transform 0.7s var(--ease-saida) calc(0.25s + var(--i) * 70ms),
+      opacity 0.5s ease calc(0.25s + var(--i) * 70ms),
+      color 0.25s ease;
+  }
+
+  .marca[data-visivel] .letra:hover {
+    transition-delay: 0s;
+  }
+
+  .palavraMissao {
+    animation: trocarMissao 0.5s var(--ease-saida) both;
+  }
+
+  /* a logo flutua devagar */
+  .logo {
+    animation: flutuar 5s ease-in-out infinite;
+  }
+
+  .botao {
+    animation: chamar 2.8s ease-in-out infinite;
+  }
+
+  .botao:hover {
+    animation: none;
+  }
+}
+
+@keyframes trocarMissao {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes flutuar {
+  50% {
+    transform: translateY(-0.9rem);
+  }
+}
+
+@keyframes chamar {
+  0% {
+    box-shadow: 0 0 0 0 rgb(140 82 255 / 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgb(140 82 255 / 0);
+  }
+}
+
+/* ---------- Responsivo ---------- */
+
+/* telas médias e celular: logo em cima, texto embaixo */
+@media (max-width: 900px) {
+  .topo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .logo {
+    width: min(11rem, 55vw);
+  }
+}

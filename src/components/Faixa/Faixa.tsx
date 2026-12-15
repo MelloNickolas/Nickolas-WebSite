@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import styles from './Faixa.module.css'
 
 /*
@@ -36,9 +37,14 @@ function Fita({ itens, className }: { itens: string[]; className: string }) {
   )
 }
 
-function Faixa() {
+// corDeBaixo: pinta a metade de baixo, para a faixa "costurar" duas seções de fundos diferentes
+function Faixa({ corDeBaixo }: { corDeBaixo?: string }) {
   return (
-    <div className={styles.faixa} aria-hidden="true">
+    <div
+      className={styles.faixa}
+      style={corDeBaixo ? ({ '--faixa-embaixo': corDeBaixo } as CSSProperties) : undefined}
+      aria-hidden="true"
+    >
       <Fita itens={TRAS} className={styles.tras} />
       <Fita itens={FRENTE} className={styles.frente} />
     </div>

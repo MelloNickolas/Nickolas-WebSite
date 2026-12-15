@@ -6,6 +6,7 @@ import { fotos, imagemVazia, telas } from './imagens'
 const links = [
   { href: '#projetos', texto: 'Projetos' },
   { href: '#stack', texto: 'Stack' },
+  { href: '#nebula', texto: 'Nebula' },
   { href: '#trajetoria', texto: 'Trajetória' },
   { href: '#sobre', texto: 'Sobre' },
   { href: '#patch-notes', texto: 'Patch Notes' },

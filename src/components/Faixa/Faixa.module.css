@@ -7,6 +7,17 @@
   overflow: hidden; /* as fitas são mais largas que a tela por causa da inclinação */
 }
 
+/* metade de baixo na cor da seção seguinte: a troca de fundo acontece no meio das fitas */
+.faixa::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 50%;
+  background: var(--faixa-embaixo, transparent);
+}
+
 .fita {
   position: absolute;
   left: -5%;

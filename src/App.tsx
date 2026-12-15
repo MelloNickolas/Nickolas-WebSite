@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import Faixa from './components/Faixa/Faixa'
 import Hero from './components/Hero/Hero'
 import Loader from './components/Loader/Loader'
+import Nebula from './components/Nebula/Nebula'
 import PatchNotes from './components/PatchNotes/PatchNotes'
 import Projetos from './components/Projetos/Projetos'
 import Sobre from './components/Sobre/Sobre'
@@ -25,7 +26,8 @@ function App() {
       <main>
         <Projetos />
         <Stack />
-        <Faixa />
+        <Faixa corDeBaixo="#0f001a" />
+        <Nebula />
         <Trajetoria />
         <Sobre />
         <PatchNotes />
