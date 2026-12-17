@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import Contato from './components/Contato/Contato'
 import Faixa from './components/Faixa/Faixa'
 import Hero from './components/Hero/Hero'
 import Loader from './components/Loader/Loader'
@@ -31,6 +32,7 @@ function App() {
         <Trajetoria />
         <Sobre />
         <PatchNotes />
+        <Contato />
       </main>
     </>
   )

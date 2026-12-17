@@ -1,0 +1,270 @@
+/* Contato: convite + botão de WhatsApp à esquerda, lista de contatos à direita. */
+.contato {
+  padding-block: clamp(5rem, 10vw, 8rem);
+}
+
+.container {
+  --respiro: clamp(2rem, 5vw, 5rem);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  width: min(1200px, 100% - 2 * var(--respiro));
+  margin-inline: auto;
+}
+
+/* ---------- Convite ---------- */
+
+.texto {
+  max-width: 30rem;
+  margin: 1.5rem 0 0;
+  font-size: max(var(--fonte-minima), calc(1.125rem * var(--escala-fonte)));
+  line-height: 1.7;
+  color: var(--cor-texto-suave);
+}
+
+.texto strong {
+  color: var(--cor-texto);
+}
+
+.acao {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  margin-top: 2.5rem;
+}
+
+/* botão grande, com um anel que pulsa em volta chamando o clique */
+.botao {
+  min-height: 4rem !important;
+  padding: 0 2rem !important;
+  font-size: max(var(--fonte-minima), calc(1.125rem * var(--escala-fonte))) !important;
+}
+
+.botao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid var(--cor-magenta);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.iconeBotao {
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.seta {
+  transition: translate 0.2s ease;
+}
+
+.botao:hover .seta {
+  translate: 4px 0;
+}
+
+.dica {
+  margin: 0;
+  font-size: max(var(--fonte-minima), calc(0.85rem * var(--escala-fonte)));
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Lista de contatos ---------- */
+
+.lista {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.02);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s var(--ease-saida);
+}
+
+.item:hover {
+  border-color: rgb(214 51 255 / 0.55);
+  background: rgb(214 51 255 / 0.06);
+  transform: translateX(-4px);
+}
+
+.icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.8rem;
+  background: rgb(214 51 255 / 0.14);
+  color: var(--cor-magenta);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.item:hover .icone {
+  background: var(--cor-magenta);
+  color: #12001a;
+}
+
+.icone svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.txt {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.rotulo {
+  font-size: max(var(--fonte-minima), calc(0.72rem * var(--escala-fonte)));
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.valor {
+  overflow-wrap: anywhere;
+  font-size: max(var(--fonte-minima), calc(1rem * var(--escala-fonte)));
+  font-weight: 600;
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+/* o link cobre a linha inteira */
+.valor::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.valor:focus-visible {
+  outline: none;
+}
+
+.item:has(.valor:focus-visible) {
+  outline: 2px solid var(--cor-magenta);
+  outline-offset: 3px;
+}
+
+.ir {
+  flex: none;
+  font-size: 1.1rem;
+  color: var(--cor-texto-suave);
+  transition:
+    color 0.25s ease,
+    translate 0.25s var(--ease-saida);
+}
+
+.item:hover .ir {
+  color: var(--cor-magenta);
+  translate: 2px -2px;
+}
+
+.copiar {
+  position: relative;
+  z-index: 1; /* acima do link que cobre a linha */
+  flex: none;
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.04);
+  font: inherit;
+  font-size: max(var(--fonte-minima), calc(0.78rem * var(--escala-fonte)));
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.copiar:hover {
+  border-color: var(--cor-magenta);
+}
+
+.copiar:focus-visible {
+  outline: 2px solid var(--cor-magenta);
+  outline-offset: 2px;
+}
+
+.copiado {
+  border-color: #3ddc97;
+  background: rgb(61 220 151 / 0.14);
+  color: #3ddc97;
+}
+
+/* ---------- Movimento ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .botao::before {
+    animation: pulso 2.4s ease-out infinite;
+  }
+
+  .botao:hover::before {
+    animation: none;
+  }
+}
+
+@keyframes pulso {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.18, 1.45);
+  }
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .botao {
+    width: 100%;
+  }
+
+  .acao {
+    justify-items: stretch;
+  }
+}
