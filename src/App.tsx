@@ -6,6 +6,7 @@ import Loader from './components/Loader/Loader'
 import Nebula from './components/Nebula/Nebula'
 import PatchNotes from './components/PatchNotes/PatchNotes'
 import Projetos from './components/Projetos/Projetos'
+import Rodape from './components/Rodape/Rodape'
 import Sobre from './components/Sobre/Sobre'
 import Stack from './components/Stack/Stack'
 import Trajetoria from './components/Trajetoria/Trajetoria'
@@ -34,6 +35,7 @@ function App() {
         <PatchNotes />
         <Contato />
       </main>
+      <Rodape />
     </>
   )
 }
