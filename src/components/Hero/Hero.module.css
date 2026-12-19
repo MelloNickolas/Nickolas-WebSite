@@ -64,7 +64,7 @@
 
 /* ---------- Menu ---------- */
 
-/* PT|EN na esquerda, links na direita.
+/* PT|EN na esquerda, botão Menu na direita.
    Fica "solto" no topo (absolute) para não empurrar o centro do corpo para baixo. */
 .menu {
   position: absolute;
@@ -75,46 +75,6 @@
   justify-content: space-between;
   gap: 2rem;
   padding-block: 2rem;
-}
-
-.links {
-  display: flex;
-  gap: 2.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.links a {
-  position: relative;
-  font-size: max(var(--fonte-minima), calc(0.9375rem * var(--escala-fonte)));
-  font-weight: 500;
-  color: var(--cor-texto-suave);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.links a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 100%;
-  height: 2px;
-  background: var(--gradiente);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s;
-}
-
-.links a:hover,
-.links a:focus-visible {
-  color: var(--cor-texto);
-}
-
-.links a:hover::after,
-.links a:focus-visible::after {
-  transform: scaleX(1);
 }
 
 .idioma {
@@ -137,46 +97,6 @@
 
 .idioma button[aria-pressed='true'] {
   color: var(--cor-texto);
-}
-
-/* Botão de menu (hambúrguer): escondido no desktop, aparece no celular. */
-.botaoMenu {
-  display: none;
-  position: relative;
-  z-index: 2; /* fica por cima do menu aberto, para virar o "X" de fechar */
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.botaoMenu span {
-  position: absolute;
-  left: 50%;
-  width: 1.5rem;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--cor-texto);
-  transition: transform 0.3s ease;
-}
-
-.botaoMenu span:first-child {
-  transform: translate(-50%, -4px);
-}
-
-.botaoMenu span:last-child {
-  transform: translate(-50%, 4px);
-}
-
-/* Aberto: as duas linhas giram e formam um X. */
-.botaoMenuAberto span:first-child {
-  transform: translate(-50%, 0) rotate(45deg);
-}
-
-.botaoMenuAberto span:last-child {
-  transform: translate(-50%, 0) rotate(-45deg);
 }
 
 /* ---------- Corpo: esquerda + direita ---------- */
@@ -279,9 +199,7 @@
 
 .botaoPrimario:focus-visible,
 .botaoSecundario:focus-visible,
-.links a:focus-visible,
-.idioma button:focus-visible,
-.botaoMenu:focus-visible {
+.idioma button:focus-visible {
   outline: 2px solid var(--cor-magenta);
   outline-offset: 4px;
 }
@@ -417,39 +335,6 @@
 
   .menu {
     padding-block: 1.25rem;
-  }
-
-  .botaoMenu {
-    display: block;
-  }
-
-  /* Os links viram um menu de tela cheia, escondido até abrir. */
-  .links {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    background: rgb(10 10 15 / 0.96);
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 0.3s ease,
-      visibility 0.3s;
-  }
-
-  .linksAbertos {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .links a {
-    font-family: var(--fonte-titulo);
-    font-size: max(var(--fonte-minima), calc(1.75rem * var(--escala-fonte)));
-    font-weight: 600;
-    color: var(--cor-texto);
   }
 
   .saudacao {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useTeclasComSetas } from '../../hooks/useTeclasComSetas'
 import { GRUPOS, PORTFOLIO, TECNOLOGIAS } from '../../data/stack'
 import { useIdioma } from '../../i18n/idioma'
 import TituloSecao from '../TituloSecao/TituloSecao'
@@ -31,6 +32,8 @@ function useMovimentoReduzido() {
 function Stack() {
   const secaoRef = useRef<HTMLElement>(null)
   const monitorRef = useRef<HTMLDivElement>(null)
+  const tecladoRef = useRef<HTMLDivElement>(null)
+  useTeclasComSetas(tecladoRef)
   const [ativa, setAtiva] = useState(SEQUENCIA[0])
   const [foco, setFoco] = useState<string | null>(null) // projeto em destaque
   const [manual, setManual] = useState(false) // a pessoa já mexeu: a demonstração para
@@ -93,7 +96,14 @@ function Stack() {
 
         <div className={styles.palco}>
           {/* ---------- Teclado ---------- */}
-          <div className={styles.teclado} data-revelar style={atraso(400)}>
+          <div
+            ref={tecladoRef}
+            className={styles.teclado}
+            role="toolbar"
+            aria-label={t('Tecnologias (use as setas)', 'Technologies (use the arrow keys)')}
+            data-revelar
+            style={atraso(400)}
+          >
             {GRUPOS.map((g, indiceGrupo) => {
               const teclas = TECNOLOGIAS.filter((t) => t.grupo === g.id)
               return (

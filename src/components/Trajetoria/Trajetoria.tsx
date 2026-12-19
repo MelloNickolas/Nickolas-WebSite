@@ -55,7 +55,7 @@ function Trajetoria() {
     const painel = painelRef.current
     if (!painel || painel.getBoundingClientRect().top >= 0) return
     requestAnimationFrame(() => {
-      window.scrollTo({ top: painel.getBoundingClientRect().top + window.scrollY - 90 })
+      window.scrollTo({ top: painel.getBoundingClientRect().top + window.scrollY - 90 - parseFloat(getComputedStyle(document.documentElement).fontSize) * 4 })
     })
   }
 

@@ -1,0 +1,5 @@
+# Tudo liberado para os buscadores. O sitemap lista as duas páginas do site.
+User-agent: *
+Allow: /
+
+Sitemap: https://nickolasmello.dev/sitemap.xml

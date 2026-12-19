@@ -24,6 +24,46 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0a0a0f" />
 
+    <!-- Ficha de pessoa para o Google (schema.org): nome, cargo, cidade e perfis. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nickolas Mello",
+        "url": "%VITE_SITE_URL%/",
+        "image": "%VITE_SITE_URL%/compartilhar.jpg",
+        "jobTitle": "Desenvolvedor Full-Stack",
+        "description": "Desenvolvedor full-stack C#/.NET e React, fundador da Nebula.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Macatuba",
+          "addressRegion": "SP",
+          "addressCountry": "BR"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Nebula",
+          "url": "https://www.instagram.com/_nebula_designs_/"
+        },
+        "knowsAbout": [
+          "C#",
+          ".NET",
+          "ASP.NET Core",
+          "Entity Framework Core",
+          "React",
+          "TypeScript",
+          "PostgreSQL",
+          "SQL Server",
+          "Docker"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/nickolasmello/",
+          "https://github.com/MelloNickolas",
+          "https://www.tiktok.com/@dev.nickolas"
+        ]
+      }
+    </script>
+
     <!-- Foto do topo: o navegador começa a baixar antes do JavaScript (só a da tela atual).
          Os limites são os mesmos de src/components/Hero/imagens.ts. -->
     <link rel="preload" as="image" href="/src/assets/images/hero/nickolas-small.webp" media="(max-width: 549px)" fetchpriority="high" />

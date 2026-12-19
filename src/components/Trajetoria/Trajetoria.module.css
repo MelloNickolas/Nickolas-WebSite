@@ -31,7 +31,7 @@
 /* barra de abas: centralizada e grudada no topo durante a linha do tempo */
 .abas {
   position: sticky;
-  top: 1rem;
+  top: calc(var(--barra-fixa) + 1rem); /* abaixo da barra fixa do topo */
   z-index: 5;
   display: flex;
   justify-content: center;

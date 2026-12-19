@@ -32,6 +32,7 @@
      mas nunca abaixo de --fonte-minima, para continuar legível. */
   --escala-fonte: 1;
   --fonte-minima: 0px;
+  --barra-fixa: 4rem; /* altura da barra do topo que fica fixa depois da hero (MenuTopo) */
 
   color-scheme: dark;
 }
@@ -86,6 +87,11 @@ main > section {
   --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* links para as seções (#projetos...) param abaixo da barra fixa, e não escondidos atrás dela */
+html {
+  scroll-padding-top: var(--barra-fixa);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -106,4 +112,32 @@ main > section {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Atalho "Pular para o conteúdo": fica fora da tela e só aparece quando recebe o foco (Tab). */
+.pular {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10000;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--cor-magenta);
+  color: var(--cor-texto);
+  font-weight: 600;
+  font-size: max(var(--fonte-minima), calc(0.95rem * var(--escala-fonte)));
+  text-decoration: none;
+  translate: 0 -200%;
+  transition: translate 0.2s var(--ease-saida);
+}
+
+.pular:focus-visible {
+  translate: 0 0;
+  outline: 2px solid var(--cor-texto);
+  outline-offset: 2px;
+}
+
+/* o destino do atalho recebe o foco, mas não precisa de contorno (é a página inteira) */
+#conteudo:focus {
+  outline: none;
 }

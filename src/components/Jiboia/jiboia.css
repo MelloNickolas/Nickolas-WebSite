@@ -28,7 +28,7 @@
 
 .tr-jiboia__selo-trilho {
   position: sticky;
-  top: 5.75rem; /* abaixo da barra de abas, que também gruda, com folga */
+  top: calc(var(--barra-fixa, 0px) + 5.75rem); /* abaixo da barra fixa e da barra de abas, que também gruda */
   z-index: 4;
   display: flex;
   align-items: center;

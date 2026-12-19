@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Páginas do site para o Google. Se o domínio mudar, trocar aqui e no robots.txt. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://nickolasmello.dev/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://nickolasmello.dev/projetos/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+</urlset>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página não encontrada | Nickolas Mello</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <!-- Página de erro: o GitHub Pages mostra este arquivo para qualquer endereço que não existe.
+         Não usa React: é só HTML, o CSS do site e um script curto que escolhe o idioma. -->
+    <link rel="stylesheet" href="/src/pagina404/pagina404.css" />
+  </head>
+  <body>
+    <main class="pagina">
+      <p class="codigo" aria-hidden="true">
+        <span class="glitch" data-texto="404">404</span>
+      </p>
+      <h1>
+        <span lang="pt-BR" data-idioma="pt">Essa página deu <em>glitch</em>.</span>
+        <span lang="en" data-idioma="en" hidden>This page hit a <em>glitch</em>.</span>
+      </h1>
+      <p class="texto">
+        <span data-idioma="pt">O endereço que você abriu não existe (ou mudou de lugar). Mas o resto do site está aqui.</span>
+        <span data-idioma="en" hidden>The address you opened doesn't exist (or has moved). But the rest of the site is right here.</span>
+      </p>
+      <nav class="acoes" aria-label="Para onde ir" data-rotulo-en="Where to go">
+        <a class="botao principal" href="/">
+          <span data-idioma="pt">Voltar para o início</span>
+          <span data-idioma="en" hidden>Back to home</span>
+        </a>
+        <a class="botao" href="/projetos/">
+          <span data-idioma="pt">Ver todos os projetos</span>
+          <span data-idioma="en" hidden>See all projects</span>
+        </a>
+      </nav>
+    </main>
+    <script>
+      // Mesmo idioma do resto do site: ?lang=, o que a pessoa escolheu antes, ou o do navegador.
+      ;(function () {
+        var url = new URLSearchParams(location.search).get('lang')
+        var salvo = null
+        try {
+          salvo = localStorage.getItem('idioma')
+        } catch (e) {}
+        var idioma = url === 'pt' || url === 'en' ? url : salvo === 'pt' || salvo === 'en' ? salvo : /^pt/i.test(navigator.language) ? 'pt' : 'en'
+        if (idioma === 'pt') return
+        document.documentElement.lang = 'en'
+        document.title = 'Page not found | Nickolas Mello'
+        document.querySelectorAll('[data-rotulo-en]').forEach(function (el) {
+          el.setAttribute('aria-label', el.getAttribute('data-rotulo-en'))
+        })
+        document.querySelectorAll('[data-idioma]').forEach(function (el) {
+          el.hidden = el.getAttribute('data-idioma') !== idioma
+        })
+      })()
+    </script>
+  </body>
+</html>

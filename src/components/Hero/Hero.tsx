@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { CURRICULO } from '../../data/contato'
-import { LINKS_SECOES } from '../../data/navegacao'
 import { useParallax } from '../../hooks/useParallax'
 import { useIdioma } from '../../i18n/idioma'
+import MenuTopo, { BotaoMenu } from '../MenuTopo/MenuTopo'
 import TrocaIdioma from '../TrocaIdioma/TrocaIdioma'
 import styles from './Hero.module.css'
 import { fotos, imagemVazia, telas } from './imagens'
-
-const links = LINKS_SECOES
 
 type Props = {
   animar: boolean // vira true quando a tela de carregamento sai
@@ -16,22 +14,8 @@ type Props = {
 function Hero({ animar }: Props) {
   const heroRef = useRef<HTMLElement>(null)
   const [menuAberto, setMenuAberto] = useState(false)
-  const { t, tr } = useIdioma()
+  const { t } = useIdioma()
   useParallax(heroRef)
-
-  // Menu do celular aberto: trava a rolagem e fecha com Esc.
-  useEffect(() => {
-    if (!menuAberto) return
-    const fecharComEsc = (evento: KeyboardEvent) => {
-      if (evento.key === 'Escape') setMenuAberto(false)
-    }
-    document.documentElement.style.overflow = 'hidden'
-    window.addEventListener('keydown', fecharComEsc)
-    return () => {
-      document.documentElement.style.overflow = ''
-      window.removeEventListener('keydown', fecharComEsc)
-    }
-  }, [menuAberto])
 
   return (
     <header ref={heroRef} className={`${styles.hero} ${animar ? styles.animar : ''}`} id="topo">
@@ -66,32 +50,11 @@ function Hero({ animar }: Props) {
 
       {/* A foto ocupa a tela toda; o conteúdo fica limitado a 1400px e centralizado. */}
       <div className={styles.container}>
-        <nav className={styles.menu} aria-label={t('Principal', 'Main')}>
+        {/* Barra do topo da hero: PT|EN e o botão Menu. As seções ficam no painel do MenuTopo. */}
+        <div className={styles.menu}>
           <TrocaIdioma className={styles.idioma} />
-
-          {/* Botão do menu: só aparece no celular. */}
-          <button
-            type="button"
-            className={`${styles.botaoMenu} ${menuAberto ? styles.botaoMenuAberto : ''}`}
-            aria-expanded={menuAberto}
-            aria-controls="menu-principal"
-            aria-label={menuAberto ? t('Fechar menu', 'Close menu') : t('Abrir menu', 'Open menu')}
-            onClick={() => setMenuAberto((aberto) => !aberto)}
-          >
-            <span aria-hidden="true" />
-            <span aria-hidden="true" />
-          </button>
-
-          <ul id="menu-principal" className={`${styles.links} ${menuAberto ? styles.linksAbertos : ''}`}>
-            {links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={() => setMenuAberto(false)}>
-                  {tr(link.texto)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <BotaoMenu aberto={menuAberto} aoClicar={() => setMenuAberto(!menuAberto)} />
+        </div>
 
         {/* Esquerda e direita na mesma linha. No celular: nome em cima, o resto embaixo. */}
         <div className={styles.corpo}>
@@ -133,6 +96,7 @@ function Hero({ animar }: Props) {
           </p>
         </div>
       </div>
+      <MenuTopo heroRef={heroRef} aberto={menuAberto} setAberto={setMenuAberto} />
     </header>
   )
 }

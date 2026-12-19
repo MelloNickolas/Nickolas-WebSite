@@ -64,9 +64,11 @@
   }
 }
 
+/* começa em 1% e não em 0: o Chrome não conta como "conteúdo pintado" o que nasce com opacidade 0,
+   e aí o Lighthouse não conseguia medir o carregamento (LCP) no desktop. Na tela não dá para ver. */
 @keyframes surgir {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(12px);
   }
 }

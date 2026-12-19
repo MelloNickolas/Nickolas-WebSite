@@ -11,6 +11,7 @@ import Sobre from './components/Sobre/Sobre'
 import Stack from './components/Stack/Stack'
 import Trajetoria from './components/Trajetoria/Trajetoria'
 import { useRevelarAoRolar } from './hooks/useRevelarAoRolar'
+import { useIdioma } from './i18n/idioma'
 
 // Seções abaixo do topo, na ordem da página. Entram uma por vez depois que o topo aparece.
 const SECOES = [
@@ -29,6 +30,7 @@ function App() {
   const [heroPronto, setHeroPronto] = useState(false)
   const [quantas, setQuantas] = useState(0) // quantas seções já entraram
   const todas = quantas === SECOES.length
+  const { t } = useIdioma()
   useRevelarAoRolar()
 
   // Primeiro só o topo (e a tela de carregamento). As outras seções entram logo depois, uma por
@@ -51,9 +53,15 @@ function App() {
 
   return (
     <>
+      {/* atalho para quem navega pelo teclado: aparece no primeiro Tab e pula o menu do topo */}
+      <a className="pular" href="#conteudo">
+        {t('Pular para o conteúdo', 'Skip to content')}
+      </a>
       {carregando && <Loader aoSair={aoSair} aoTerminar={aoTerminar} />}
       <Hero animar={heroPronto} />
-      <main>{SECOES.slice(0, quantas)}</main>
+      <main id="conteudo" tabIndex={-1}>
+        {SECOES.slice(0, quantas)}
+      </main>
       {todas && <Rodape />}
     </>
   )

@@ -4,6 +4,7 @@ import { GRUPOS, TECNOLOGIAS, type Tecnologia } from '../../data/stack'
 import { LINK_GITHUB, TODOS_PROJETOS, type ProjetoCompleto } from '../../data/todosProjetos'
 import { mesAno, useIdioma, type Idioma } from '../../i18n/idioma'
 import TrocaIdioma from '../TrocaIdioma/TrocaIdioma'
+import { useTeclasComSetas } from '../../hooks/useTeclasComSetas'
 import styles from './PaginaProjetos.module.css'
 
 // a biblioteca de markdown só baixa quando alguém abre a aba README
@@ -247,6 +248,8 @@ function PaginaProjetos() {
   const [aberto, setAberto] = useState<ProjetoCompleto | null>(null)
   const [entrou, setEntrou] = useState(false)
   const dialogo = useRef<HTMLDialogElement>(null)
+  const tecladoRef = useRef<HTMLDivElement>(null)
+  useTeclasComSetas(tecladoRef)
   const { idioma, t, tr } = useIdioma()
 
   // dispara a animação de entrada um quadro depois de montar
@@ -280,6 +283,9 @@ function PaginaProjetos() {
 
   return (
     <div className={styles.pagina} data-entrou={entrou || undefined}>
+      <a className="pular" href="#conteudo">
+        {t('Pular para o conteúdo', 'Skip to content')}
+      </a>
       <header className={styles.barra}>
         <a className={styles.voltar} href={INICIO}>
           <span aria-hidden="true">←</span> {t('Início', 'Home')}
@@ -297,7 +303,7 @@ function PaginaProjetos() {
         </div>
       </header>
 
-      <main className={styles.container}>
+      <main id="conteudo" tabIndex={-1} className={styles.container}>
         <div className={styles.cabeca}>
           <p className={styles.sobretitulo}>
             <span>{t(`${TODOS_PROJETOS.length} projetos`, `${TODOS_PROJETOS.length} projects`)}</span>
@@ -342,7 +348,12 @@ function PaginaProjetos() {
               </button>
             </div>
 
-            <div className={styles.teclado}>
+            <div
+              ref={tecladoRef}
+              className={styles.teclado}
+              role="toolbar"
+              aria-label={t('Tecnologias (use as setas)', 'Technologies (use the arrow keys)')}
+            >
               {GRUPOS_TECLADO.map((g, ig) => (
                 <div key={g.id} className={styles.grupo} role="group" aria-label={tr(g.nome)}>
                   <p className={styles.rotuloGrupo} aria-hidden="true">
@@ -357,18 +368,20 @@ function PaginaProjetos() {
                           type="button"
                           className={styles.tecla}
                           aria-pressed={tecla === tec.id}
-                          aria-label={t(`${tec.nome}: ${n} ${n === 1 ? 'projeto' : 'projetos'}`, `${tec.nome}: ${n} ${n === 1 ? 'project' : 'projects'}`)}
+                          aria-label={t(`${tec.nome} ${n} ${n === 1 ? 'projeto' : 'projetos'}`, `${tec.nome} ${n} ${n === 1 ? 'project' : 'projects'}`)}
                           data-vazia={n === 0 || undefined}
                           data-no-projeto={projetoDestaque?.stack.includes(tec.id) || undefined}
                           style={{ '--i': ig * 4 + i } as CSSProperties}
                           onClick={() => apertar(tec.id)}
                         >
                           <span className={styles.led} aria-hidden="true" />
+                          <img src={tec.icone} alt="" width={32} height={32} />
+                          <span className={styles.nomeTecla}>{tec.nome}</span>
+                          {/* depois do nome no código (na tela fica no canto, com position: absolute):
+                              assim o texto visível, "C# 6", aparece igual no rótulo lido, "C# 6 projetos" */}
                           <span className={styles.qtd} aria-hidden="true">
                             {n}
                           </span>
-                          <img src={tec.icone} alt="" width={32} height={32} />
-                          <span className={styles.nomeTecla}>{tec.nome}</span>
                         </button>
                       )
                     })}
