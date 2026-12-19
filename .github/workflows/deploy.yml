@@ -31,9 +31,9 @@ jobs:
 
       - run: npm ci
 
-      # O site fica em mellonickolas.github.io/Nickolas-WebSite/, numa subpasta,
-      # então os arquivos precisam ser buscados a partir de /Nickolas-WebSite/.
-      - run: npm run build -- --base=/Nickolas-WebSite/
+      # O site fica na raiz do domínio próprio (nickolasmello.dev), então o build
+      # usa o caminho padrão "/". O domínio é ligado em Settings > Pages do repositório.
+      - run: npm run build
 
       - uses: actions/upload-pages-artifact@v3
         with:

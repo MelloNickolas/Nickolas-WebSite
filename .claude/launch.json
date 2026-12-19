@@ -10,7 +10,7 @@
     {
       "name": "pages-preview",
       "runtimeExecutable": "npx.cmd",
-      "runtimeArgs": ["vite", "preview", "--base=/Nickolas-WebSite/", "--port", "4173", "--strictPort"],
+      "runtimeArgs": ["vite", "preview", "--port", "4173", "--strictPort"],
       "port": 4173
     }
   ]
