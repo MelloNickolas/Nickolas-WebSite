@@ -3,15 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nickolas Mello | Desenvolvedor Full-Stack</title>
     <meta name="description" content="Portfólio de Nickolas Mello, desenvolvedor full-stack C#/.NET e React. Projetos para clientes reais, stack e trajetória." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <!-- Compartilhamento (WhatsApp, LinkedIn, Discord, X): a imagem fica em public/compartilhar.jpg -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nickolas Mello" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:title" content="Nickolas Mello | Desenvolvedor Full-Stack" />
+    <meta property="og:description" content="Portfólio de Nickolas Mello, desenvolvedor full-stack C#/.NET e React. Projetos para clientes reais, stack e trajetória." />
+    <meta property="og:image" content="%VITE_SITE_URL%/compartilhar.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nickolas Mello, desenvolvedor full-stack C#/.NET e React" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0a0f" />
+
+    <!-- Foto do topo: o navegador começa a baixar antes do JavaScript (só a da tela atual).
+         Os limites são os mesmos de src/components/Hero/imagens.ts. -->
+    <link rel="preload" as="image" href="/src/assets/images/hero/nickolas-small.webp" media="(max-width: 549px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/src/assets/images/hero/nickolas-mobile.webp" media="(min-width: 550px) and (max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/src/assets/images/hero/nickolas-fundo.webp" media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/src/assets/images/hero/nickolas-recorte.webp" media="(min-width: 768px)" fetchpriority="high" />
   </head>
   <body>
     <div id="root"></div>

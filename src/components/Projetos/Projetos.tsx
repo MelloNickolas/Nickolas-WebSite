@@ -1,7 +1,10 @@
 import printTarefa360 from '../../assets/images/projects/tarefa360.webp'
+import printTarefa360Menor from '../../assets/images/projects/tarefa360-800.webp'
 import printVortex from '../../assets/images/projects/vortex-solo.webp'
+import printVortexMenor from '../../assets/images/projects/vortex-solo-800.webp'
 import type { CSSProperties } from 'react'
 import printZero14 from '../../assets/images/projects/zero14.webp'
+import printZero14Menor from '../../assets/images/projects/zero14-800.webp'
 import { useIdioma, type Texto } from '../../i18n/idioma'
 import { aoMoverInclinar, aoSairInclinar } from '../../utils/inclinar'
 import TituloSecao from '../TituloSecao/TituloSecao'
@@ -11,7 +14,8 @@ type Projeto = {
   nome: string
   tipo: Texto
   stack: string
-  imagem: string
+  imagem: string // print em 1600 px (tablet e telas com mais densidade)
+  imagemMenor: string // o mesmo print em 800 px (celular e card do desktop)
   posicaoImagem: string // qual parte do print aparece quando o card corta a imagem
   link: string
   noAr: boolean // no ar: o card leva para o site; senão, para o código
@@ -24,6 +28,7 @@ const projetos: Projeto[] = [
     tipo: { pt: 'Site + painel admin · Cliente real', en: 'Website + admin panel · Real client' },
     stack: 'React · .NET 9 · PostgreSQL',
     imagem: printZero14,
+    imagemMenor: printZero14Menor,
     posicaoImagem: 'center top',
     link: 'https://grupozero14.com.br',
     noAr: true,
@@ -33,6 +38,7 @@ const projetos: Projeto[] = [
     tipo: { pt: 'Gestão comercial com IA · Projeto solo', en: 'Sales management with AI · Solo project' },
     stack: '.NET 9 · React 19 · SQL Server',
     imagem: printVortex,
+    imagemMenor: printVortexMenor,
     posicaoImagem: 'left top',
     link: 'https://github.com/MelloNickolas/Vortex-Solo',
     noAr: false,
@@ -42,6 +48,7 @@ const projetos: Projeto[] = [
     tipo: { pt: 'Gestão de tarefas com Scrum · Time de 5', en: 'Scrum task management · Team of 5' },
     stack: 'API .NET · Dapper · JWT + 2FA',
     imagem: printTarefa360,
+    imagemMenor: printTarefa360Menor,
     posicaoImagem: 'center',
     link: 'https://github.com/MelloNickolas/Tarefa360',
     noAr: false,
@@ -92,6 +99,9 @@ function Projetos() {
                 <div className={styles.imagem}>
                   <img
                     src={projeto.imagem}
+                    srcSet={`${projeto.imagemMenor} 800w, ${projeto.imagem} 1600w`}
+                    // até 1024px os cards ficam em uma coluna; acima, três de ~400px
+                    sizes="(max-width: 1024px) 90vw, 400px"
                     alt={t(`Tela do projeto ${projeto.nome}`, `Screenshot of ${projeto.nome}`)}
                     loading="lazy"
                     width={1600}

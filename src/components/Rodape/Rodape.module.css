@@ -131,7 +131,7 @@
 }
 
 .seta {
-  font-size: 0.85em;
+  font-size: max(var(--fonte-minima), 0.85em);
   transition: translate 0.25s var(--ease-saida);
 }
 
@@ -360,12 +360,12 @@
     align-items: flex-start;
   }
 
-  /* no celular o nome e o © ficam menores */
+  /* no celular o nome e o © ficam menores (o © no mínimo de leitura, 12px) */
   .nome {
     font-size: 10cqi;
   }
 
   .base p {
-    font-size: 9px;
+    font-size: var(--fonte-minima);
   }
 }

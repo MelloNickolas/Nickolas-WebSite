@@ -1,3 +1,13 @@
+/* Fontes servidas pelo próprio site (antes vinham do Google Fonts e travavam a primeira pintura).
+   Só o alfabeto latino, que já tem os acentos do português, e só os pesos que o site usa. */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+
 /* Identidade visual: cores da Nebula; títulos em Poppins (como na referência do hero).
    Use sempre as variáveis, nunca a cor solta. */
 :root {
@@ -29,7 +39,7 @@
 @media (max-width: 600px) {
   :root {
     --escala-fonte: 0.75;
-    --fonte-minima: 10px;
+    --fonte-minima: 12px; /* abaixo disso o Google considera difícil de ler no celular */
   }
 }
 

@@ -141,7 +141,7 @@
   top: 1.25em;
   left: var(--tr-meio, 1.5em);
   font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
-  font-size: 0.8em;
+  font-size: max(var(--fonte-minima), 0.8em);
   font-weight: 600;
   letter-spacing: 0.08em;
   color: rgb(255 255 255 / 0.65);
@@ -251,7 +251,7 @@
   border: 1px solid rgb(140 82 255 / 0.45);
   border-radius: 999px;
   background: rgb(15 0 26 / 0.78);
-  font-size: 0.75em;
+  font-size: max(var(--fonte-minima), 0.75em);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: #e9defc;
@@ -267,7 +267,7 @@
 
 .tr-fole__texto {
   margin: 0;
-  font-size: 0.85em;
+  font-size: max(var(--fonte-minima), 0.85em);
   line-height: 1.55;
   color: #ddd3f2;
 }
@@ -286,7 +286,7 @@
   border: 1px solid rgb(140 82 255 / 0.32);
   border-radius: 999px;
   background: rgb(140 82 255 / 0.14);
-  font-size: 0.66em;
+  font-size: max(var(--fonte-minima), 0.66em);
   font-weight: 600;
   color: #cdb8ff;
 }
@@ -301,7 +301,7 @@
   border-radius: 999px;
   background: #f4efff;
   font: inherit;
-  font-size: 0.85em;
+  font-size: max(var(--fonte-minima), 0.85em);
   font-weight: 700;
   color: #0f001a;
   text-decoration: none;
