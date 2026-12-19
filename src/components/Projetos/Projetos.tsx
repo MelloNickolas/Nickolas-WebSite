@@ -64,8 +64,9 @@ function Projetos() {
           <a
             className={styles.verTodos}
             data-revelar
-            style={{ '--atraso': '500ms' } as CSSProperties} href="https://github.com/MelloNickolas" target="_blank" rel="noreferrer">
-            Ver todos no GitHub
+            style={{ '--atraso': '500ms' } as CSSProperties}
+            href={`${import.meta.env.BASE_URL}projetos/`}>
+            Ver todos os projetos
             <Seta />
           </a>
         </header>

@@ -56,7 +56,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     icone: csharp,
     grupo: 'back',
     uso: 'Minha linguagem principal. É nela que escrevo as APIs e as regras de negócio dos projetos.',
-    projetos: ['Grupo Zero 14', 'Guerra Arquitetura', 'Trevo Veículos', 'Vortex', 'Tarefa360', 'TaskFlow'],
+    projetos: ['Grupo Zero 14', 'Guerra Arquitetura', 'Vortex', 'Tarefa360', 'TaskFlow'],
   },
   {
     id: 'dotnet',
@@ -64,7 +64,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     icone: dotnet,
     grupo: 'back',
     uso: 'APIs REST em .NET 9, organizadas em camadas, com autenticação e painel administrativo.',
-    projetos: ['Grupo Zero 14', 'Guerra Arquitetura', 'Trevo Veículos', 'Vortex', 'Tarefa360', 'TaskFlow'],
+    projetos: ['Grupo Zero 14', 'Guerra Arquitetura', 'Vortex', 'Tarefa360', 'TaskFlow'],
   },
   {
     id: 'efcore',
@@ -89,7 +89,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     icone: react,
     grupo: 'front',
     uso: 'As telas de todos os meus sistemas, do site do cliente ao painel administrativo.',
-    projetos: ['Grupo Zero 14', 'Guerra Arquitetura', 'Trevo Veículos', 'Vortex', 'TaskFlow', 'MyTcc', PORTFOLIO],
+    projetos: ['Grupo Zero 14', 'Guerra Arquitetura', 'Vortex', 'TaskFlow', 'MyTcc', PORTFOLIO],
   },
   {
     id: 'typescript',
@@ -105,7 +105,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     icone: javascript,
     grupo: 'front',
     uso: 'Onde tudo começou no front: interações e comportamento das páginas.',
-    projetos: ['BikeGuard'],
+    projetos: ['Trevo Veículos', 'BikeGuard'],
   },
   {
     id: 'vite',
@@ -121,7 +121,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     icone: html5,
     grupo: 'front',
     uso: 'Estrutura semântica e acessível, a base de qualquer página.',
-    projetos: ['BikeGuard', PORTFOLIO],
+    projetos: ['Trevo Veículos', 'BikeGuard', PORTFOLIO],
   },
   {
     id: 'css',
@@ -129,7 +129,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     icone: css3,
     grupo: 'front',
     uso: 'Layout responsivo e animações, como todas as deste site.',
-    projetos: ['BikeGuard', 'Grupo Zero 14', PORTFOLIO],
+    projetos: ['Trevo Veículos', 'BikeGuard', 'Grupo Zero 14', PORTFOLIO],
   },
   // Banco de dados
   {
@@ -138,7 +138,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     icone: postgresql,
     grupo: 'banco',
     uso: 'O banco dos sites que entreguei para clientes, rodando em produção.',
-    projetos: ['Grupo Zero 14', 'Guerra Arquitetura', 'Trevo Veículos'],
+    projetos: ['Grupo Zero 14', 'Guerra Arquitetura'],
   },
   {
     id: 'sqlserver',
