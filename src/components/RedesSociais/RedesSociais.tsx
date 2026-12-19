@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 import { LINK_TIKTOK } from '../../data/links'
+import { useIdioma } from '../../i18n/idioma'
 import Quitanda, { type ItemQuitanda } from '../Quitanda/Quitanda'
 import styles from './RedesSociais.module.css'
 
@@ -60,11 +61,12 @@ type Props = HTMLAttributes<HTMLDivElement>
 /* "Me acompanhe" + o dock com as redes, que cresce embaixo do cursor. */
 function RedesSociais({ className = '', ...resto }: Props) {
   const itens = REDES.filter((rede) => rede.href)
+  const { t } = useIdioma()
 
   return (
     <div className={`${styles.redes} ${className}`} {...resto}>
-      <span className={styles.rotulo}>Me acompanhe</span>
-      <Quitanda itens={itens} aria-label="Redes sociais" />
+      <span className={styles.rotulo}>{t('Me acompanhe', 'Follow me')}</span>
+      <Quitanda itens={itens} aria-label={t('Redes sociais', 'Social media')} />
     </div>
   )
 }

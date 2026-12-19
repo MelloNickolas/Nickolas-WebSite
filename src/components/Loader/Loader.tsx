@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
+import { useIdioma } from '../../i18n/idioma'
 import { fotosDaTelaAtual } from '../Hero/imagens'
 import styles from './Loader.module.css'
 
@@ -24,6 +25,7 @@ const esperar = (ms: number) => new Promise((resolver) => setTimeout(resolver, m
 function Loader({ aoSair, aoTerminar }: Props) {
   const [progresso, setProgresso] = useState(0)
   const [saindo, setSaindo] = useState(false)
+  const { t } = useIdioma()
 
   useEffect(() => {
     let cancelado = false
@@ -71,7 +73,7 @@ function Loader({ aoSair, aoTerminar }: Props) {
       className={`${styles.loader} ${saindo ? styles.saindo : ''}`}
       role="status"
       aria-live="polite"
-      aria-label={saindo ? 'Site carregado' : 'Carregando o site'}
+      aria-label={saindo ? t('Site carregado', 'Site loaded') : t('Carregando o site', 'Loading the site')}
     >
       <div className={styles.centro}>
         <p className={styles.nome}>Nickolas Mello</p>

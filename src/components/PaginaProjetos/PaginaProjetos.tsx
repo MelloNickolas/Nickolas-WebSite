@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSP
 import { flushSync } from 'react-dom'
 import { GRUPOS, TECNOLOGIAS, type Tecnologia } from '../../data/stack'
 import { LINK_GITHUB, TODOS_PROJETOS, type ProjetoCompleto } from '../../data/todosProjetos'
+import { mesAno, useIdioma, type Idioma } from '../../i18n/idioma'
+import TrocaIdioma from '../TrocaIdioma/TrocaIdioma'
 import styles from './PaginaProjetos.module.css'
 
 // a biblioteca de markdown só baixa quando alguém abre a aba README
@@ -23,6 +25,8 @@ const GRUPOS_TECLADO = GRUPOS.map((g) => ({
 })).filter((g) => g.teclas.length > 0)
 
 const TOTAL_CLIENTES = TODOS_PROJETOS.filter((p) => p.cliente).length
+
+const nomeDe = (p: ProjetoCompleto, idioma: Idioma) => (idioma === 'en' && p.nomeEn) || p.nome
 
 const reduzido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -61,10 +65,12 @@ function IconeLivro() {
 
 /* Capa: o print, quando já existe; senão uma capa gerada com o nome e os ícones da stack. */
 function Capa({ projeto, grande = false }: { projeto: ProjetoCompleto; grande?: boolean }) {
+  const { idioma, t } = useIdioma()
+  const nome = nomeDe(projeto, idioma)
   if (projeto.imagem) {
     return (
       <div className={styles.capa}>
-        <img src={projeto.imagem} alt={`Tela do projeto ${projeto.nome}`} loading="lazy" />
+        <img src={projeto.imagem} alt={t(`Tela do projeto ${nome}`, `Screenshot of ${nome}`)} loading="lazy" />
       </div>
     )
   }
@@ -76,14 +82,14 @@ function Capa({ projeto, grande = false }: { projeto: ProjetoCompleto; grande?: 
         {'<'}/{'>'} {repo}
       </span>
       <span className={styles.capaIcones} aria-hidden="true">
-        {icones.map((t, i) => (
-          <span key={t.id} style={{ '--i': i } as CSSProperties}>
-            <img src={t.icone} alt="" width={28} height={28} />
+        {icones.map((tec, i) => (
+          <span key={tec.id} style={{ '--i': i } as CSSProperties}>
+            <img src={tec.icone} alt="" width={28} height={28} />
           </span>
         ))}
       </span>
       <span className={`${styles.capaNome} ${grande ? styles.capaNomeGrande : ''}`} aria-hidden="true">
-        {projeto.nome}
+        {nome}
       </span>
     </div>
   )
@@ -94,10 +100,11 @@ type Aba = 'geral' | 'readme'
 /* Painel de detalhes: capa, título e duas abas, Visão geral (descrição e stack) e README (do GitHub). */
 function Painel({ projeto, fechar }: { projeto: ProjetoCompleto; fechar: () => void }) {
   const [aba, setAba] = useState<Aba>('geral')
+  const { idioma, t, tr } = useIdioma()
   const abas: { id: Aba; nome: string }[] = projeto.semReadme
     ? []
     : [
-        { id: 'geral', nome: 'Visão geral' },
+        { id: 'geral', nome: t('Visão geral', 'Overview') },
         { id: 'readme', nome: 'README' },
       ]
   const refs = useRef<Record<Aba, HTMLButtonElement | null>>({ geral: null, readme: null })
@@ -129,7 +136,7 @@ function Painel({ projeto, fechar }: { projeto: ProjetoCompleto; fechar: () => v
 
   return (
     <div className={styles.painel} data-aba={aba}>
-      <button type="button" className={styles.fechar} onClick={fechar} aria-label="Fechar">
+      <button type="button" className={styles.fechar} onClick={fechar} aria-label={t('Fechar', 'Close')}>
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="m4 4 8 8M12 4l-8 8" />
         </svg>
@@ -137,16 +144,16 @@ function Painel({ projeto, fechar }: { projeto: ProjetoCompleto; fechar: () => v
       <Capa projeto={projeto} grande />
       <div className={styles.painelCorpo}>
         <p className={styles.meta}>
-          {projeto.cliente && <span className={styles.selo}>Cliente · Nebula</span>}
-          <span className={styles.quando}>{projeto.quando}</span>
-          {projeto.papel && <span className={styles.quando}>· {projeto.papel}</span>}
+          {projeto.cliente && <span className={styles.selo}>{t('Cliente · Nebula', 'Client · Nebula')}</span>}
+          <span className={styles.quando}>{mesAno(projeto.data, idioma)}</span>
+          {projeto.papel && <span className={styles.quando}>· {tr(projeto.papel)}</span>}
         </p>
         <h2 id="titulo-detalhe" className={styles.painelTitulo}>
-          {projeto.nome}
+          {nomeDe(projeto, idioma)}
         </h2>
 
         {abas.length > 0 && (
-          <div ref={listaAbas} className={styles.abas} role="tablist" aria-label="Seções do projeto" onKeyDown={teclar}>
+          <div ref={listaAbas} className={styles.abas} role="tablist" aria-label={t('Seções do projeto', 'Project sections')} onKeyDown={teclar}>
             {abas.map((a) => (
               <button
                 key={a.id}
@@ -176,14 +183,14 @@ function Painel({ projeto, fechar }: { projeto: ProjetoCompleto; fechar: () => v
             id="conteudo-geral"
             aria-labelledby={abas.length ? 'aba-geral' : undefined}
           >
-            <p className={styles.painelTexto}>{projeto.descricao}</p>
+            <p className={styles.painelTexto}>{tr(projeto.descricao)}</p>
 
             <p className={styles.rotuloStack}>Stack</p>
             <ul className={styles.stackDetalhe}>
-              {tecnologiasDe(projeto).map((t, i) => (
-                <li key={t.id} style={{ '--i': i } as CSSProperties}>
-                  <img src={t.icone} alt="" width={22} height={22} />
-                  {t.nome}
+              {tecnologiasDe(projeto).map((tec, i) => (
+                <li key={tec.id} style={{ '--i': i } as CSSProperties}>
+                  <img src={tec.icone} alt="" width={22} height={22} />
+                  {tec.nome}
                 </li>
               ))}
               {projeto.extras.map((x, i) => (
@@ -196,14 +203,15 @@ function Painel({ projeto, fechar }: { projeto: ProjetoCompleto; fechar: () => v
             {!projeto.semReadme && (
               <button type="button" className={styles.chamadaReadme} onClick={() => setAba('readme')}>
                 <IconeLivro />
-                Ler o README completo aqui
+                {t('Ler o README completo aqui', 'Read the full README here')}
                 <SetaDireita />
               </button>
             )}
           </div>
         ) : (
           <div className={styles.conteudoAba} role="tabpanel" id="conteudo-readme" aria-labelledby="aba-readme">
-            <Suspense fallback={<p className={styles.painelTexto}>Carregando o README…</p>}>
+            {idioma === 'en' && <p className={styles.avisoIdioma}>This README is in Portuguese, as it is on GitHub.</p>}
+            <Suspense fallback={<p className={styles.painelTexto}>{t('Carregando o README…', 'Loading the README…')}</p>}>
               <Readme github={projeto.github} />
             </Suspense>
           </div>
@@ -212,13 +220,13 @@ function Painel({ projeto, fechar }: { projeto: ProjetoCompleto; fechar: () => v
         <div className={styles.acoes}>
           {projeto.site && (
             <a className={styles.botaoPrincipal} href={projeto.site} target="_blank" rel="noopener noreferrer">
-              Ver site no ar
+              {t('Ver site no ar', 'Visit the live site')}
               <SetaDireita />
             </a>
           )}
           <a className={styles.botaoSecundario} href={projeto.github} target="_blank" rel="noopener noreferrer">
             <IconeGitHub />
-            Ver código no GitHub
+            {t('Ver código no GitHub', 'View code on GitHub')}
           </a>
         </div>
       </div>
@@ -239,6 +247,7 @@ function PaginaProjetos() {
   const [aberto, setAberto] = useState<ProjetoCompleto | null>(null)
   const [entrou, setEntrou] = useState(false)
   const dialogo = useRef<HTMLDialogElement>(null)
+  const { idioma, t, tr } = useIdioma()
 
   // dispara a animação de entrada um quadro depois de montar
   useEffect(() => {
@@ -273,88 +282,93 @@ function PaginaProjetos() {
     <div className={styles.pagina} data-entrou={entrou || undefined}>
       <header className={styles.barra}>
         <a className={styles.voltar} href={INICIO}>
-          <span aria-hidden="true">←</span> Início
+          <span aria-hidden="true">←</span> {t('Início', 'Home')}
         </a>
         <a className={styles.marca} href={INICIO}>
           Nickolas Mello
         </a>
-        <a className={styles.github} href={LINK_GITHUB} target="_blank" rel="noopener noreferrer">
-          <IconeGitHub />
-          Meu GitHub
-          <span aria-hidden="true">↗</span>
-        </a>
+        <div className={styles.direita}>
+          <TrocaIdioma className={styles.idioma} />
+          <a className={styles.github} href={LINK_GITHUB} target="_blank" rel="noopener noreferrer">
+            <IconeGitHub />
+            {t('Meu GitHub', 'My GitHub')}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </header>
 
       <main className={styles.container}>
         <div className={styles.cabeca}>
           <p className={styles.sobretitulo}>
-            <span>{TODOS_PROJETOS.length} projetos</span>
+            <span>{t(`${TODOS_PROJETOS.length} projetos`, `${TODOS_PROJETOS.length} projects`)}</span>
             <span aria-hidden="true">·</span>
-            <span>{TOTAL_CLIENTES} para clientes</span>
+            <span>{t(`${TOTAL_CLIENTES} para clientes`, `${TOTAL_CLIENTES} for clients`)}</span>
           </p>
           <h1 className={styles.titulo}>
             <span className={styles.linhaTitulo}>
-              <span>Todos os</span>
+              <span>{t('Todos os', 'All')}</span>
             </span>
             <span className={styles.linhaTitulo}>
-              <span className={styles.destaque}>projetos</span>
+              <span className={styles.destaque}>{t('projetos', 'projects')}</span>
             </span>
           </h1>
           <p className={styles.intro}>
-            Do primeiro site vendido aos sistemas com IA. Aperte uma tecla para ver só os projetos com
-            aquela tecnologia, e passe o mouse num projeto para acender a stack dele.
+            {t(
+              'Do primeiro site vendido aos sistemas com IA. Aperte uma tecla para ver só os projetos com aquela tecnologia, e passe o mouse num projeto para acender a stack dele.',
+              'From the first website I sold to AI systems. Press a key to see only the projects with that technology, and hover a project to light up its stack.',
+            )}
           </p>
         </div>
 
         <div className={styles.palco}>
           {/* ---------- Filtros ---------- */}
-          <aside className={styles.filtros} aria-label="Filtros" data-foco={destaque ? '' : undefined}>
+          <aside className={styles.filtros} aria-label={t('Filtros', 'Filters')} data-foco={destaque ? '' : undefined}>
             <div className={styles.filtrosTopo}>
-              <p className={styles.filtrosTitulo}>Filtrar</p>
+              <p className={styles.filtrosTitulo}>{t('Filtrar', 'Filter')}</p>
               {(tecla || soCliente) && (
                 <button type="button" className={styles.limpar} onClick={limpar}>
-                  Limpar
+                  {t('Limpar', 'Clear')}
                 </button>
               )}
             </div>
 
-            <div className={styles.segmentos} role="group" aria-label="Tipo de projeto">
+            <div className={styles.segmentos} role="group" aria-label={t('Tipo de projeto', 'Project type')}>
               <button type="button" aria-pressed={!soCliente} onClick={() => mudarCliente(false)}>
-                Todos
+                {t('Todos', 'All')}
               </button>
               <button type="button" aria-pressed={soCliente} onClick={() => mudarCliente(true)}>
                 <span className={styles.pontoNebula} aria-hidden="true" />
-                Cliente · Nebula
+                {t('Cliente · Nebula', 'Client · Nebula')}
               </button>
             </div>
 
             <div className={styles.teclado}>
               {GRUPOS_TECLADO.map((g, ig) => (
-                <div key={g.id} className={styles.grupo} role="group" aria-label={g.nome}>
+                <div key={g.id} className={styles.grupo} role="group" aria-label={tr(g.nome)}>
                   <p className={styles.rotuloGrupo} aria-hidden="true">
-                    {g.nome}
+                    {tr(g.nome)}
                   </p>
                   <div className={styles.teclas}>
-                    {g.teclas.map((t, i) => {
-                      const n = contagem(t.id)
+                    {g.teclas.map((tec, i) => {
+                      const n = contagem(tec.id)
                       return (
                         <button
-                          key={t.id}
+                          key={tec.id}
                           type="button"
                           className={styles.tecla}
-                          aria-pressed={tecla === t.id}
-                          aria-label={`${t.nome}: ${n} ${n === 1 ? 'projeto' : 'projetos'}`}
+                          aria-pressed={tecla === tec.id}
+                          aria-label={t(`${tec.nome}: ${n} ${n === 1 ? 'projeto' : 'projetos'}`, `${tec.nome}: ${n} ${n === 1 ? 'project' : 'projects'}`)}
                           data-vazia={n === 0 || undefined}
-                          data-no-projeto={projetoDestaque?.stack.includes(t.id) || undefined}
+                          data-no-projeto={projetoDestaque?.stack.includes(tec.id) || undefined}
                           style={{ '--i': ig * 4 + i } as CSSProperties}
-                          onClick={() => apertar(t.id)}
+                          onClick={() => apertar(tec.id)}
                         >
                           <span className={styles.led} aria-hidden="true" />
                           <span className={styles.qtd} aria-hidden="true">
                             {n}
                           </span>
-                          <img src={t.icone} alt="" width={32} height={32} />
-                          <span className={styles.nomeTecla}>{t.nome}</span>
+                          <img src={tec.icone} alt="" width={32} height={32} />
+                          <span className={styles.nomeTecla}>{tec.nome}</span>
                         </button>
                       )
                     })}
@@ -365,12 +379,12 @@ function PaginaProjetos() {
 
             <p className={styles.resultado} aria-live="polite">
               {lista.length === TODOS_PROJETOS.length
-                ? `Mostrando todos os ${lista.length}`
-                : `Mostrando ${lista.length} de ${TODOS_PROJETOS.length}`}
+                ? t(`Mostrando todos os ${lista.length}`, `Showing all ${lista.length}`)
+                : t(`Mostrando ${lista.length} de ${TODOS_PROJETOS.length}`, `Showing ${lista.length} of ${TODOS_PROJETOS.length}`)}
               {tecnologiaAtiva && (
                 <>
                   {' '}
-                  com <strong>{tecnologiaAtiva.nome}</strong>
+                  {t('com', 'with')} <strong>{tecnologiaAtiva.nome}</strong>
                 </>
               )}
             </p>
@@ -381,10 +395,11 @@ function PaginaProjetos() {
             {lista.length === 0 ? (
               <div className={styles.vazio}>
                 <p>
-                  Nenhum projeto para cliente com <strong>{tecnologiaAtiva?.nome}</strong> ainda.
+                  {t('Nenhum projeto para cliente com', 'No client project with')} <strong>{tecnologiaAtiva?.nome}</strong>{' '}
+                  {t('ainda.', 'yet.')}
                 </p>
                 <button type="button" className={styles.limpar} onClick={limpar}>
-                  Ver todos
+                  {t('Ver todos', 'See all')}
                 </button>
               </div>
             ) : (
@@ -411,20 +426,20 @@ function PaginaProjetos() {
                         <Capa projeto={p} />
                         <span className={styles.corpo}>
                           <span className={styles.meta}>
-                            {p.cliente && <span className={styles.selo}>Cliente · Nebula</span>}
-                            <span className={styles.quando}>{p.quando}</span>
+                            {p.cliente && <span className={styles.selo}>{t('Cliente · Nebula', 'Client · Nebula')}</span>}
+                            <span className={styles.quando}>{mesAno(p.data, idioma)}</span>
                           </span>
-                          <span className={styles.nome}>{p.nome}</span>
-                          <span className={styles.resumo}>{p.resumo}</span>
+                          <span className={styles.nome}>{nomeDe(p, idioma)}</span>
+                          <span className={styles.resumo}>{tr(p.resumo)}</span>
                           <span className={styles.rodapeCard}>
-                            <span className={styles.miniIcones} aria-label={`Stack: ${techs.map((t) => t.nome).join(', ')}`}>
-                              {techs.slice(0, 6).map((t) => (
-                                <img key={t.id} src={t.icone} alt="" width={20} height={20} title={t.nome} />
+                            <span className={styles.miniIcones} aria-label={`Stack: ${techs.map((tec) => tec.nome).join(', ')}`}>
+                              {techs.slice(0, 6).map((tec) => (
+                                <img key={tec.id} src={tec.icone} alt="" width={20} height={20} title={tec.nome} />
                               ))}
                               {techs.length > 6 && <span className={styles.mais}>+{techs.length - 6}</span>}
                             </span>
                             <span className={styles.detalhes}>
-                              Detalhes
+                              {t('Detalhes', 'Details')}
                               <SetaDireita />
                             </span>
                           </span>

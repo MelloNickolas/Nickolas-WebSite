@@ -12,6 +12,7 @@ import {
   Children,
   cloneElement,
   forwardRef,
+  Fragment,
   isValidElement,
   useEffect,
   useId,
@@ -152,6 +153,8 @@ function quebrar(no: ReactNode, ctx: Ctx): ReactNode[] {
   if (Array.isArray(no)) return Children.toArray(no).flatMap((f) => quebrar(f, ctx))
   if (isValidElement(no)) {
     const el = no as ElementoComFilhos
+    // fragmento (<>...</>, por exemplo um texto traduzido): abre e percorre o que tem dentro
+    if (el.type === Fragment) return quebrar(el.props.children, ctx)
     const ehMarca = el.type === 'mark'
     const extra = ehMarca
       ? { className: `${el.props.className || ''} tr-marca-texto__trecho`.trim() }

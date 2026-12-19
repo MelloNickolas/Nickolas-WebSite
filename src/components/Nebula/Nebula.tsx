@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import logo from '../../assets/images/nebula/logo-nebula.webp'
-import { CASES, INSTAGRAM_NEBULA, MISSAO, NUMEROS } from '../../data/nebula'
+import { casesNebula, INSTAGRAM_NEBULA, MISSAO, NUMEROS } from '../../data/nebula'
+import { useIdioma } from '../../i18n/idioma'
 import Fole from '../Fole/Fole'
 import Estrelas from './Estrelas'
 import styles from './Nebula.module.css'
@@ -46,17 +47,19 @@ function Contador({ valor }: { valor: number }) {
 
 /* "Presença digital", "controle automatizado", "vida facilitada": uma de cada vez. */
 function Missao() {
+  const { idioma } = useIdioma()
+  const palavras = MISSAO[idioma]
   const [i, setI] = useState(0)
   useEffect(() => {
     if (reduzido()) return
-    const id = setInterval(() => setI((a) => (a + 1) % MISSAO.length), 2600)
+    const id = setInterval(() => setI((a) => (a + 1) % palavras.length), 2600)
     return () => clearInterval(id)
-  }, [])
+  }, [palavras.length])
   return (
     <span className={styles.missao}>
-      <span className={styles.somenteLeitor}>{MISSAO.join(', ')}</span>
+      <span className={styles.somenteLeitor}>{palavras.join(', ')}</span>
       <span key={i} className={styles.palavraMissao} aria-hidden="true">
-        {MISSAO[i]}
+        {palavras[i]}
       </span>
     </span>
   )
@@ -68,6 +71,7 @@ function Missao() {
 */
 function Logo3D() {
   const ref = useRef<HTMLDivElement>(null)
+  const { t } = useIdioma()
 
   const inclinar = (e: PointerEvent<HTMLDivElement>) => {
     const el = ref.current
@@ -87,7 +91,7 @@ function Logo3D() {
   return (
     <div ref={ref} className={styles.logo3d} onPointerMove={inclinar} onPointerLeave={soltar}>
       <div className={styles.flutua}>
-        <img className={styles.logo} src={logo} alt="Logo da Nebula" width={444} height={576} />
+        <img className={styles.logo} src={logo} alt={t('Logo da Nebula', 'Nebula logo')} width={444} height={576} />
       </div>
     </div>
   )
@@ -99,6 +103,8 @@ function Logo3D() {
   a logo, a missão trocando de palavra, números e os 4 sites no ar num Fole.
 */
 function Nebula() {
+  const { idioma, t, tr } = useIdioma()
+  const cases = useMemo(() => casesNebula(idioma), [idioma])
   return (
     <section className={styles.nebula} id="nebula" aria-labelledby="titulo-nebula">
       <Estrelas className={styles.ceu} />
@@ -111,13 +117,13 @@ function Nebula() {
 
           <div className={styles.texto}>
             <p className={styles.chamada} data-revelar style={atraso(100)}>
-              <span aria-hidden="true">👾</span> Minha empresa
+              <span aria-hidden="true">👾</span> {t('Minha empresa', 'My company')}
             </p>
             <p className={styles.antes} data-revelar style={atraso(200)} aria-hidden="true">
-              Eu fundei a
+              {t('Eu fundei a', 'I founded')}
             </p>
             <h2 id="titulo-nebula" className={styles.marca} data-revelar="titulo">
-              <span className={styles.somenteLeitor}>Eu fundei a Nebula</span>
+              <span className={styles.somenteLeitor}>{t('Eu fundei a Nebula', 'I founded Nebula')}</span>
               {[...'NEBULA'].map((letra, i) => (
                 <span key={i} className={styles.letra} style={{ '--i': i } as CSSProperties} aria-hidden="true">
                   {letra}
@@ -126,14 +132,22 @@ function Nebula() {
             </h2>
 
             <p className={styles.descricao} data-revelar style={atraso(450)}>
-              Uma empresa de <strong>software para micro-empresas</strong>, criada em 2025. A missão é fazer com que
-              qualquer empresa tenha sua <Missao />
+              {t(
+                <>
+                  Uma empresa de <strong>software para micro-empresas</strong>, criada em 2025. A missão é fazer com
+                  que qualquer empresa tenha sua <Missao />
+                </>,
+                <>
+                  A <strong>software company for small businesses</strong>, founded in 2025. The mission is to give
+                  every business its own <Missao />
+                </>,
+              )}
             </p>
 
             <dl className={styles.numeros} data-revelar style={atraso(600)}>
               {NUMEROS.map((n) => (
-                <div key={n.rotulo}>
-                  <dt>{n.rotulo}</dt>
+                <div key={n.valor}>
+                  <dt>{tr(n.rotulo)}</dt>
                   <dd>
                     <Contador valor={n.valor} />
                   </dd>
@@ -144,12 +158,12 @@ function Nebula() {
         </div>
 
         <div className={styles.cabecaCases} data-revelar>
-          <h3>Sites vendidos e no ar</h3>
-          <p>Passe o mouse (ou toque) em cada um para abrir.</p>
+          <h3>{t('Sites vendidos e no ar', 'Websites sold and live')}</h3>
+          <p>{t('Passe o mouse (ou toque) em cada um para abrir.', 'Hover (or tap) each one to open it.')}</p>
         </div>
         <Fole
           className={styles.fole}
-          itens={CASES}
+          itens={cases}
           inicial={1}
           abertura={4.2}
           altura="36em"
@@ -159,9 +173,14 @@ function Nebula() {
         />
 
         <div className={styles.rodape} data-revelar>
-          <p>Além dos sites, a Nebula também cuida do design das redes sociais dos clientes.</p>
+          <p>
+            {t(
+              'Além dos sites, a Nebula também cuida do design das redes sociais dos clientes.',
+              'Besides websites, Nebula also handles social media design for its clients.',
+            )}
+          </p>
           <a className={styles.botao} href={INSTAGRAM_NEBULA} target="_blank" rel="noopener noreferrer">
-            Conheça a Nebula no Instagram
+            {t('Conheça a Nebula no Instagram', 'Meet Nebula on Instagram')}
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M5 11 11 5M6 5h5v5" />
             </svg>

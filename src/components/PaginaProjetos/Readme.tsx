@@ -3,6 +3,7 @@ import Markdown, { defaultUrlTransform, type Components } from 'react-markdown'
 import rehypeRaw from 'rehype-raw'
 import rehypeSanitize from 'rehype-sanitize'
 import remarkGfm from 'remark-gfm'
+import { useIdioma } from '../../i18n/idioma'
 import styles from './Readme.module.css'
 
 /*
@@ -67,6 +68,7 @@ function Readme({ github }: { github: string }) {
     return salvo ? { tipo: 'ok', texto: salvo } : { tipo: 'carregando' }
   })
   const [tentativa, setTentativa] = useState(0)
+  const { t } = useIdioma()
 
   useEffect(() => {
     if (cache.has(repo)) return
@@ -90,7 +92,7 @@ function Readme({ github }: { github: string }) {
         <span className={styles.linha} />
         <span className={styles.linha} />
         <span className={styles.linha} />
-        <span className={styles.oculto}>Carregando o README…</span>
+        <span className={styles.oculto}>{t('Carregando o README…', 'Loading the README…')}</span>
       </div>
     )
   }
@@ -98,7 +100,7 @@ function Readme({ github }: { github: string }) {
   if (estado.tipo === 'erro') {
     return (
       <div className={styles.erro} role="alert">
-        <p>Não deu para carregar o README agora.</p>
+        <p>{t('Não deu para carregar o README agora.', 'Could not load the README right now.')}</p>
         <div>
           <button
             type="button"
@@ -107,10 +109,10 @@ function Readme({ github }: { github: string }) {
               setTentativa((n) => n + 1)
             }}
           >
-            Tentar de novo
+            {t('Tentar de novo', 'Try again')}
           </button>
           <a href={github} target="_blank" rel="noopener noreferrer">
-            Ler no GitHub ↗
+            {t('Ler no GitHub ↗', 'Read on GitHub ↗')}
           </a>
         </div>
       </div>

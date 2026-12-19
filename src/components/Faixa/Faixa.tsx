@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { useIdioma } from '../../i18n/idioma'
 import styles from './Faixa.module.css'
 
 /*
@@ -7,7 +8,10 @@ import styles from './Faixa.module.css'
   e anda para a direita. É só decoração (aria-hidden): o conteúdo já está nas seções.
 */
 
-const FRENTE = ['Código simples', 'Problemas reais', 'Back-end .NET', 'Front-end React', 'Do banco ao deploy']
+const FRENTE = {
+  pt: ['Código simples', 'Problemas reais', 'Back-end .NET', 'Front-end React', 'Do banco ao deploy'],
+  en: ['Simple code', 'Real problems', '.NET back-end', 'React front-end', 'From database to deploy'],
+}
 const TRAS = ['C#', '.NET', 'React', 'TypeScript', 'PostgreSQL', 'SQL Server', 'Docker', 'Git']
 
 function Brilho() {
@@ -39,6 +43,7 @@ function Fita({ itens, className }: { itens: string[]; className: string }) {
 
 // corDeBaixo: pinta a metade de baixo, para a faixa "costurar" duas seções de fundos diferentes
 function Faixa({ corDeBaixo }: { corDeBaixo?: string }) {
+  const { idioma } = useIdioma()
   return (
     <div
       className={styles.faixa}
@@ -46,7 +51,7 @@ function Faixa({ corDeBaixo }: { corDeBaixo?: string }) {
       aria-hidden="true"
     >
       <Fita itens={TRAS} className={styles.tras} />
-      <Fita itens={FRENTE} className={styles.frente} />
+      <Fita itens={FRENTE[idioma]} className={styles.frente} />
     </div>
   )
 }

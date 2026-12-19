@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { GRUPOS, TECNOLOGIAS } from '../../data/stack'
+import { GRUPOS, PORTFOLIO, TECNOLOGIAS } from '../../data/stack'
+import { useIdioma } from '../../i18n/idioma'
 import TituloSecao from '../TituloSecao/TituloSecao'
 import styles from './Stack.module.css'
 
@@ -35,6 +36,8 @@ function Stack() {
   const [manual, setManual] = useState(false) // a pessoa já mexeu: a demonstração para
   const [visivel, setVisivel] = useState(false)
   const reduzido = useMovimentoReduzido()
+  const { t, tr } = useIdioma()
+  const nomeProjeto = (p: string) => (p === PORTFOLIO ? t(PORTFOLIO, 'This portfolio') : p)
 
   const tecnologia = TECNOLOGIAS.find((t) => t.id === ativa) ?? TECNOLOGIAS[0]
   const grupo = GRUPOS.find((g) => g.id === tecnologia.grupo)
@@ -79,10 +82,12 @@ function Stack() {
     >
       <div className={styles.container}>
         <header className={styles.cabeca}>
-          <TituloSecao id="titulo-stack" texto="Minha" destaque="stack" />
+          <TituloSecao id="titulo-stack" texto={t('Minha', 'My')} destaque="stack" />
           <p className={styles.intro} data-revelar style={atraso(300)}>
-            As ferramentas do meu dia a dia. Aperte uma tecla para ver onde usei cada uma, e passe
-            por um projeto para acender a stack inteira dele.
+            {t(
+              'As ferramentas do meu dia a dia. Aperte uma tecla para ver onde usei cada uma, e passe por um projeto para acender a stack inteira dele.',
+              'The tools I use every day. Press a key to see where I used each one, and hover a project to light up its whole stack.',
+            )}
           </p>
         </header>
 
@@ -96,10 +101,10 @@ function Stack() {
                   key={g.id}
                   className={`${styles.linha} ${g.id === 'tambem' ? styles.linhaTambem : ''}`}
                   role="group"
-                  aria-label={g.nome}
+                  aria-label={tr(g.nome)}
                 >
                   <span className={styles.rotuloLinha} aria-hidden="true">
-                    {g.nome}
+                    {tr(g.nome)}
                   </span>
                   <div className={styles.teclas}>
                     {teclas.map((t, i) => (
@@ -132,13 +137,13 @@ function Stack() {
                 <i />
               </span>
               <span className={styles.arquivo}>stack/{tecnologia.id}.md</span>
-              <span className={styles.aoVivo}>{manual ? 'você escolheu' : 'demonstração'}</span>
+              <span className={styles.aoVivo}>{manual ? t('você escolheu', 'your pick') : t('demonstração', 'demo')}</span>
             </div>
 
             {/* key: trocar de tecnologia remonta o conteúdo e reinicia as animações de entrada */}
             {/* leitor de tela: anuncia só o que a pessoa escolheu (a demonstração não fica falando) */}
             <p className={styles.somenteLeitor} aria-live="polite">
-              {manual ? `${tecnologia.nome}: ${tecnologia.uso}` : ''}
+              {manual ? `${tecnologia.nome}: ${tr(tecnologia.uso)}` : ''}
             </p>
 
             <div key={tecnologia.id} className={styles.tela}>
@@ -147,17 +152,17 @@ function Stack() {
                   <img src={tecnologia.icone} alt="" width={56} height={56} />
                 </span>
                 <div>
-                  <p className={styles.grupo}>{grupo?.nome}</p>
+                  <p className={styles.grupo}>{grupo && tr(grupo.nome)}</p>
                   <h3 className={styles.nome}>{tecnologia.nome}</h3>
                 </div>
               </div>
 
               <p className={styles.comentario} aria-hidden="true">
-                {'// para que eu uso'}
+                {t('// para que eu uso', '// what I use it for')}
               </p>
               {/* Texto "digitado": cada letra entra um pouco depois da anterior. */}
               <p className={styles.uso}>
-                {[...tecnologia.uso].map((letra, i) => (
+                {[...tr(tecnologia.uso)].map((letra, i) => (
                   <span key={i} style={{ '--i': i } as CSSProperties}>
                     {letra}
                   </span>
@@ -166,9 +171,12 @@ function Stack() {
               </p>
 
               <p className={styles.comentario} aria-hidden="true">
-                {`// onde usei (${tecnologia.projetos.length} ${tecnologia.projetos.length === 1 ? 'projeto' : 'projetos'})`}
+                {t(
+                  `// onde usei (${tecnologia.projetos.length} ${tecnologia.projetos.length === 1 ? 'projeto' : 'projetos'})`,
+                  `// where I used it (${tecnologia.projetos.length} ${tecnologia.projetos.length === 1 ? 'project' : 'projects'})`,
+                )}
               </p>
-              <ul className={styles.projetos} aria-label={`Projetos com ${tecnologia.nome}`}>
+              <ul className={styles.projetos} aria-label={t(`Projetos com ${tecnologia.nome}`, `Projects with ${tecnologia.nome}`)}>
                 {tecnologia.projetos.map((p, i) => (
                   <li key={p} style={{ '--i': i } as CSSProperties}>
                     <button
@@ -184,13 +192,13 @@ function Stack() {
                         setFoco((atual) => (atual === p ? null : p))
                       }}
                     >
-                      {p}
+                      {nomeProjeto(p)}
                     </button>
                   </li>
                 ))}
               </ul>
               <p className={styles.dica} aria-hidden="true">
-                Passe por um projeto para ver a stack inteira dele no teclado.
+                {t('Passe por um projeto para ver a stack inteira dele no teclado.', 'Hover a project to see its whole stack on the keyboard.')}
               </p>
             </div>
           </div>

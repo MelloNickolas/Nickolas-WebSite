@@ -20,6 +20,7 @@ import sqlserver from '../assets/icons/stack/microsoftsqlserver.svg'
 import typescript from '../assets/icons/stack/typescript.svg'
 import vercel from '../assets/icons/stack/vercel.svg'
 import vite from '../assets/icons/stack/vitejs.svg'
+import type { Texto } from '../i18n/idioma'
 
 /*
   Tecnologias da seção Stack (ícones oficiais do Devicon, licença MIT).
@@ -34,19 +35,20 @@ export type Tecnologia = {
   nome: string
   icone: string
   grupo: Grupo
-  uso: string // para que ele usa, em uma frase
+  uso: Texto // para que ele usa, em uma frase
   projetos: string[]
 }
 
-export const GRUPOS: { id: Grupo; nome: string }[] = [
-  { id: 'back', nome: 'Back-end' },
-  { id: 'front', nome: 'Front-end' },
-  { id: 'banco', nome: 'Banco de dados' },
-  { id: 'ferramentas', nome: 'Ferramentas' },
-  { id: 'tambem', nome: 'Também já usei' },
+export const GRUPOS: { id: Grupo; nome: Texto }[] = [
+  { id: 'back', nome: { pt: 'Back-end', en: 'Back-end' } },
+  { id: 'front', nome: { pt: 'Front-end', en: 'Front-end' } },
+  { id: 'banco', nome: { pt: 'Banco de dados', en: 'Databases' } },
+  { id: 'ferramentas', nome: { pt: 'Ferramentas', en: 'Tools' } },
+  { id: 'tambem', nome: { pt: 'Também já usei', en: 'Also used' } },
 ]
 
-const PORTFOLIO = 'Este portfólio'
+// nome de projeto que também é chave (acende as teclas); na tela vira 'This portfolio' em inglês
+export const PORTFOLIO = 'Este portfólio'
 
 export const TECNOLOGIAS: Tecnologia[] = [
   // Back-end
@@ -55,7 +57,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'C#',
     icone: csharp,
     grupo: 'back',
-    uso: 'Minha linguagem principal. É nela que escrevo as APIs e as regras de negócio dos projetos.',
+    uso: { pt: 'Minha linguagem principal. É nela que escrevo as APIs e as regras de negócio dos projetos.', en: 'My main language. It is where I write the APIs and the business rules of my projects.' },
     projetos: ['Grupo Zero 14', 'Guerra Arquitetura', 'Vortex', 'Tarefa360', 'TaskFlow'],
   },
   {
@@ -63,7 +65,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: '.NET',
     icone: dotnet,
     grupo: 'back',
-    uso: 'APIs REST em .NET 9, organizadas em camadas, com autenticação e painel administrativo.',
+    uso: { pt: 'APIs REST em .NET 9, organizadas em camadas, com autenticação e painel administrativo.', en: 'Layered REST APIs in .NET 9, with authentication and an admin panel.' },
     projetos: ['Grupo Zero 14', 'Guerra Arquitetura', 'Vortex', 'Tarefa360', 'TaskFlow'],
   },
   {
@@ -71,7 +73,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'EF Core',
     icone: efcore,
     grupo: 'back',
-    uso: 'Acesso ao banco com migrations e consultas em LINQ. No Tarefa360, junto com o Dapper.',
+    uso: { pt: 'Acesso ao banco com migrations e consultas em LINQ. No Tarefa360, junto com o Dapper.', en: 'Database access with migrations and LINQ queries. In Tarefa360, alongside Dapper.' },
     projetos: ['Grupo Zero 14', 'Tarefa360', 'TaskFlow'],
   },
   {
@@ -79,7 +81,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'JWT',
     icone: jwt,
     grupo: 'back',
-    uso: 'Login e perfis de acesso nas APIs. No Tarefa360, com verificação em duas etapas por e-mail.',
+    uso: { pt: 'Login e perfis de acesso nas APIs. No Tarefa360, com verificação em duas etapas por e-mail.', en: 'Login and access roles in the APIs. In Tarefa360, with two-step verification by e-mail.' },
     projetos: ['Grupo Zero 14', 'Tarefa360', 'TaskFlow'],
   },
   // Front-end
@@ -88,7 +90,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'React',
     icone: react,
     grupo: 'front',
-    uso: 'As telas de todos os meus sistemas, do site do cliente ao painel administrativo.',
+    uso: { pt: 'As telas de todos os meus sistemas, do site do cliente ao painel administrativo.', en: 'The screens of all my systems, from the client website to the admin panel.' },
     projetos: ['Grupo Zero 14', 'Guerra Arquitetura', 'Vortex', 'TaskFlow', 'MyTcc', PORTFOLIO],
   },
   {
@@ -96,7 +98,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'TypeScript',
     icone: typescript,
     grupo: 'front',
-    uso: 'Tipos no front-end para pegar erro antes de chegar no navegador.',
+    uso: { pt: 'Tipos no front-end para pegar erro antes de chegar no navegador.', en: 'Types on the front-end to catch errors before they reach the browser.' },
     projetos: ['Grupo Zero 14', PORTFOLIO],
   },
   {
@@ -104,7 +106,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'JavaScript',
     icone: javascript,
     grupo: 'front',
-    uso: 'Onde tudo começou no front: interações e comportamento das páginas.',
+    uso: { pt: 'Onde tudo começou no front: interações e comportamento das páginas.', en: 'Where it all started on the front-end: page interactions and behavior.' },
     projetos: ['Trevo Veículos', 'BikeGuard'],
   },
   {
@@ -112,7 +114,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'Vite',
     icone: vite,
     grupo: 'front',
-    uso: 'Ambiente de desenvolvimento e build do front-end, rápido e sem configuração pesada.',
+    uso: { pt: 'Ambiente de desenvolvimento e build do front-end, rápido e sem configuração pesada.', en: 'Front-end dev server and build, fast and without heavy configuration.' },
     projetos: [PORTFOLIO],
   },
   {
@@ -120,7 +122,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'HTML',
     icone: html5,
     grupo: 'front',
-    uso: 'Estrutura semântica e acessível, a base de qualquer página.',
+    uso: { pt: 'Estrutura semântica e acessível, a base de qualquer página.', en: 'Semantic, accessible structure, the foundation of any page.' },
     projetos: ['Trevo Veículos', 'BikeGuard', PORTFOLIO],
   },
   {
@@ -128,7 +130,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'CSS',
     icone: css3,
     grupo: 'front',
-    uso: 'Layout responsivo e animações, como todas as deste site.',
+    uso: { pt: 'Layout responsivo e animações, como todas as deste site.', en: 'Responsive layouts and animations, like every one on this site.' },
     projetos: ['Trevo Veículos', 'BikeGuard', 'Grupo Zero 14', PORTFOLIO],
   },
   // Banco de dados
@@ -137,7 +139,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'PostgreSQL',
     icone: postgresql,
     grupo: 'banco',
-    uso: 'O banco dos sites que entreguei para clientes, rodando em produção.',
+    uso: { pt: 'O banco dos sites que entreguei para clientes, rodando em produção.', en: 'The database behind the websites I delivered to clients, running in production.' },
     projetos: ['Grupo Zero 14', 'Guerra Arquitetura'],
   },
   {
@@ -145,7 +147,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'SQL Server',
     icone: sqlserver,
     grupo: 'banco',
-    uso: 'Modelagem com views, procedures e functions no Vortex.',
+    uso: { pt: 'Modelagem com views, procedures e functions no Vortex.', en: 'Modeling with views, procedures and functions in Vortex.' },
     projetos: ['Vortex'],
   },
   {
@@ -153,7 +155,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'SQLite',
     icone: sqlite,
     grupo: 'banco',
-    uso: 'Banco leve para a API do TaskFlow, sem precisar de servidor.',
+    uso: { pt: 'Banco leve para a API do TaskFlow, sem precisar de servidor.', en: 'A lightweight database for the TaskFlow API, with no server needed.' },
     projetos: ['TaskFlow'],
   },
   // Ferramentas
@@ -162,7 +164,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'Docker',
     icone: docker,
     grupo: 'ferramentas',
-    uso: 'O back-end do Grupo Zero 14 roda em contêiner, igual em qualquer máquina.',
+    uso: { pt: 'O back-end do Grupo Zero 14 roda em contêiner, igual em qualquer máquina.', en: 'The Grupo Zero 14 back-end runs in a container, the same on any machine.' },
     projetos: ['Grupo Zero 14'],
   },
   {
@@ -170,7 +172,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'Git',
     icone: git,
     grupo: 'ferramentas',
-    uso: 'Versionamento de todos os projetos, do primeiro commit ao deploy.',
+    uso: { pt: 'Versionamento de todos os projetos, do primeiro commit ao deploy.', en: 'Version control for every project, from the first commit to deploy.' },
     projetos: ['Grupo Zero 14', 'Vortex', 'Tarefa360', 'TaskFlow', PORTFOLIO],
   },
   {
@@ -178,7 +180,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'GitHub',
     icone: github,
     grupo: 'ferramentas',
-    uso: 'Código no ar e deploy automático: este site sobe sozinho com GitHub Actions.',
+    uso: { pt: 'Código no ar e deploy automático: este site sobe sozinho com GitHub Actions.', en: 'Code hosting and automatic deploys: this site ships itself with GitHub Actions.' },
     projetos: ['Vortex', 'Tarefa360', 'TaskFlow', 'BikeGuard', PORTFOLIO],
   },
   {
@@ -186,7 +188,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'Vercel',
     icone: vercel,
     grupo: 'ferramentas',
-    uso: 'Deploy do front-end dos sites de clientes.',
+    uso: { pt: 'Deploy do front-end dos sites de clientes.', en: 'Front-end deploys for client websites.' },
     projetos: ['Grupo Zero 14', 'EletroFranca'],
   },
   // Também já usei
@@ -195,7 +197,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'Python',
     icone: python,
     grupo: 'tambem',
-    uso: 'API com FastAPI no Virtuau Inteligent e estruturas de dados na faculdade.',
+    uso: { pt: 'API com FastAPI no Virtuau Inteligent e estruturas de dados na faculdade.', en: 'A FastAPI API in Virtuau Inteligent and data structures at university.' },
     projetos: ['Virtuau Inteligent'],
   },
   {
@@ -203,7 +205,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'Java',
     icone: java,
     grupo: 'tambem',
-    uso: 'Orientação a objetos na faculdade e o back-end do meu TCC da ETEC.',
+    uso: { pt: 'Orientação a objetos na faculdade e o back-end do meu TCC da ETEC.', en: 'Object-oriented programming at university and the back-end of my ETEC final project.' },
     projetos: ['MyTcc'],
   },
   {
@@ -211,7 +213,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'Spring Boot',
     icone: spring,
     grupo: 'tambem',
-    uso: 'A API do MyTcc, o sistema de adoção de animais do técnico.',
+    uso: { pt: 'A API do MyTcc, o sistema de adoção de animais do técnico.', en: 'The MyTcc API, the pet adoption system from my technical course.' },
     projetos: ['MyTcc'],
   },
   {
@@ -219,7 +221,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'Firebase',
     icone: firebase,
     grupo: 'tambem',
-    uso: 'Banco em tempo real do UscRide, o app de transporte dos alunos.',
+    uso: { pt: 'Banco em tempo real do UscRide, o app de transporte dos alunos.', en: 'Real-time database for UscRide, the student ride app.' },
     projetos: ['UscRide'],
   },
   {
@@ -227,7 +229,7 @@ export const TECNOLOGIAS: Tecnologia[] = [
     nome: 'Arduino',
     icone: arduino,
     grupo: 'tambem',
-    uso: 'Protótipo de irrigação automatizada para estufas, na faculdade.',
+    uso: { pt: 'Protótipo de irrigação automatizada para estufas, na faculdade.', en: 'An automated greenhouse irrigation prototype, at university.' },
     projetos: ['Irrigação automatizada'],
   },
 ]

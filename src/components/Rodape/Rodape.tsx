@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { EMAIL_CONTATO, LINK_WHATSAPP } from '../../data/contato'
+import { EMAIL_CONTATO, linkWhatsapp } from '../../data/contato'
 import { LINK_TIKTOK } from '../../data/links'
 import { LINKS_SECOES } from '../../data/navegacao'
+import { useIdioma, type Idioma } from '../../i18n/idioma'
 import styles from './Rodape.module.css'
 
-const REDES = [
+const redes = (idioma: Idioma) => [
   { texto: 'GitHub', href: 'https://github.com/MelloNickolas' },
   { texto: 'LinkedIn', href: 'https://www.linkedin.com/in/nickolasmello/' },
   { texto: 'TikTok', href: LINK_TIKTOK },
-  { texto: 'WhatsApp', href: LINK_WHATSAPP },
+  { texto: 'WhatsApp', href: linkWhatsapp(idioma) },
   { texto: 'E-mail', href: `mailto:${EMAIL_CONTATO}` },
 ]
 
@@ -48,6 +49,7 @@ function Relogio() {
 function Rodape() {
   const nomeRef = useRef<HTMLDivElement>(null)
   const [subindo, setSubindo] = useState(false)
+  const { idioma, t, tr } = useIdioma()
 
   const mover = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return
@@ -70,20 +72,20 @@ function Rodape() {
         <div className={styles.topo}>
           <div className={styles.marca}>
             <p className={styles.assinatura}>Nickolas Mello</p>
-            <p className={styles.frase}>Código simples para problemas reais.</p>
+            <p className={styles.frase}>{t('Código simples para problemas reais.', 'Simple code for real problems.')}</p>
             <p className={styles.status}>
               <span className={styles.ponto} aria-hidden="true" />
-              Aberto a conversar · <Relogio /> em Macatuba, SP
+              {t('Aberto a conversar', 'Open to talk')} · <Relogio /> {t('em Macatuba, SP', 'in Macatuba, Brazil')}
             </p>
           </div>
 
-          <nav className={styles.coluna} aria-label="Seções do site">
-            <p className={styles.tituloColuna}>Navegar</p>
+          <nav className={styles.coluna} aria-label={t('Seções do site', 'Site sections')}>
+            <p className={styles.tituloColuna}>{t('Navegar', 'Navigate')}</p>
             <ul>
               {LINKS_SECOES.map((l) => (
                 <li key={l.href}>
                   <a className={styles.link} href={l.href}>
-                    {l.texto}
+                    {tr(l.texto)}
                   </a>
                 </li>
               ))}
@@ -91,9 +93,9 @@ function Rodape() {
           </nav>
 
           <div className={styles.coluna}>
-            <p className={styles.tituloColuna}>Me encontra</p>
+            <p className={styles.tituloColuna}>{t('Me encontra', 'Find me')}</p>
             <ul>
-              {REDES.map((r) => {
+              {redes(idioma).map((r) => {
                 const externo = r.href.startsWith('http')
                 return (
                   <li key={r.texto}>
@@ -126,13 +128,16 @@ function Rodape() {
         </div>
 
         <div className={styles.base}>
-          <p>© {ANO} Nickolas Mello. Feito à mão com React, TypeScript e Vite.</p>
+          <p>
+            © {ANO} Nickolas Mello.{' '}
+            {t('Feito à mão com React, TypeScript e Vite.', 'Handmade with React, TypeScript and Vite.')}
+          </p>
           <button
             type="button"
             className={`${styles.voltar} ${subindo ? styles.subindo : ''}`}
             onClick={voltarAoTopo}
           >
-            Voltar ao topo
+            {t('Voltar ao topo', 'Back to top')}
             <span className={styles.foguete} aria-hidden="true">
               <svg viewBox="0 0 16 16">
                 <path d="M8 13V3.5M4 7l4-4 4 4" />

@@ -3,16 +3,17 @@ import { useEffect } from 'react'
 /*
   Revela os elementos com o atributo data-revelar quando eles entram na tela.
   Marca o elemento com data-visivel (uma vez só) e o CSS faz a animação.
-  Fica no App e roda uma vez: as seções já estão todas na página desde o início.
+  Fica no App e roda uma vez. Elementos que aparecem depois (por exemplo os recriados ao
+  trocar o idioma) também entram: um MutationObserver vigia a página e observa os novos.
 */
 export function useRevelarAoRolar() {
   useEffect(() => {
-    const elementos = document.querySelectorAll<HTMLElement>('[data-revelar]')
-
     const revelar = (elemento: Element) => elemento.setAttribute('data-visivel', '')
+    const pendentes = (raiz: ParentNode) =>
+      raiz.querySelectorAll<HTMLElement>('[data-revelar]:not([data-visivel])')
 
     if (!('IntersectionObserver' in window)) {
-      elementos.forEach(revelar)
+      pendentes(document).forEach(revelar)
       return
     }
 
@@ -28,7 +29,24 @@ export function useRevelarAoRolar() {
       { rootMargin: '0px 0px -10% 0px', threshold: 0.15 },
     )
 
-    elementos.forEach((elemento) => observador.observe(elemento))
-    return () => observador.disconnect()
+    const observar = (raiz: ParentNode) => pendentes(raiz).forEach((elemento) => observador.observe(elemento))
+    observar(document)
+
+    // elementos novos na página: o próprio nó ou algum filho dele pode ter data-revelar
+    const vigia = new MutationObserver((mudancas) => {
+      for (const mudanca of mudancas) {
+        mudanca.addedNodes.forEach((no) => {
+          if (!(no instanceof HTMLElement)) return
+          if (no.matches('[data-revelar]:not([data-visivel])')) observador.observe(no)
+          observar(no)
+        })
+      }
+    })
+    vigia.observe(document.body, { childList: true, subtree: true })
+
+    return () => {
+      vigia.disconnect()
+      observador.disconnect()
+    }
   }, [])
 }

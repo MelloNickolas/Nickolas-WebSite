@@ -117,7 +117,15 @@ const MARCOS_PADRAO: Marco[] = [
   { data: 'Depois', titulo: 'Ajustes', texto: 'Melhorias com o que o uso real mostrar.', icone: 'grafico', situacao: 'em-breve' },
 ]
 
-const ROTULO_SITUACAO = { agora: 'agora', 'em-breve': 'em breve' }
+// textos fixos do componente (dá para trocar pela prop rotulos, por exemplo em outro idioma)
+const ROTULOS_PADRAO = {
+  agora: 'agora',
+  emBreve: 'em breve',
+  de: 'de',
+  tags: 'Tecnologias e temas',
+  linhaDoTempo: 'Linha do tempo',
+  etapa: 'Etapa',
+}
 
 type Raiz = HTMLElement | RefObject<HTMLElement | null> | null
 
@@ -185,6 +193,7 @@ type Props = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   guia?: boolean // pontilhado apagado por baixo
   contador?: boolean // selo "N de M etapas"
   rotuloContador?: string
+  rotulos?: Partial<typeof ROTULOS_PADRAO>
   fim?: string // '' esconde
   leitura?: number // altura da linha de leitura (fração da área visível)
   apagar?: boolean // marcos apagam quando a tinta recua
@@ -203,6 +212,7 @@ export default function Jiboia({
   guia = true,
   contador = true,
   rotuloContador = 'etapas',
+  rotulos: rotulosProp,
   fim = 'E seguimos.',
   leitura = 0.55,
   apagar = true,
@@ -213,6 +223,8 @@ export default function Jiboia({
   ...resto
 }: Props) {
   const lista = Array.isArray(marcos) ? marcos.filter(Boolean) : []
+  const rotulos = { ...ROTULOS_PADRAO, ...rotulosProp }
+  const rotuloSituacao = { agora: rotulos.agora, 'em-breve': rotulos.emBreve }
   const total = lista.length
 
   const secaoRef = useRef<HTMLElement>(null)
@@ -498,9 +510,9 @@ export default function Jiboia({
   // leitor de tela: anuncia só quando a rolagem assenta
   useEffect(() => {
     if (reduzido || !acesos) return undefined
-    const id = setTimeout(() => setAnuncio(`Etapa ${acesos} de ${total}`), 500)
+    const id = setTimeout(() => setAnuncio(`${rotulos.etapa} ${acesos} ${rotulos.de} ${total}`), 500)
     return () => clearTimeout(id)
-  }, [acesos, total, reduzido])
+  }, [acesos, total, reduzido, rotulos.etapa, rotulos.de])
 
   const umLado = lados === 'direita'
   const classes = ['tr-jiboia', umLado ? 'tr-jiboia--direita' : '', reduzido ? 'is-reduzido' : '', className]
@@ -514,7 +526,7 @@ export default function Jiboia({
       className={classes}
       data-pronto={pronto ? '' : undefined}
       data-visivel={visivel ? '' : undefined}
-      aria-label={titulo ? undefined : sobretitulo || 'Linha do tempo'}
+      aria-label={titulo ? undefined : sobretitulo || rotulos.linhaDoTempo}
       style={{ '--tr-cor': cor, '--tr-espessura': `${espessura}px`, ...style } as CSSProperties}
       {...resto}
     >
@@ -552,7 +564,7 @@ export default function Jiboia({
                         {numero}
                       </b>
                     </span>{' '}
-                    de {total} {rotuloContador}
+                    {rotulos.de} {total} {rotuloContador}
                   </>
                 )}
               </span>
@@ -615,7 +627,7 @@ export default function Jiboia({
                     <div className={`tr-jiboia__capa tr-jiboia__capa--${mc.logo.fundo ?? 'claro'}`}>
                       <img src={mc.logo.src} alt={mc.logo.alt} loading="lazy" decoding="async" />
                       {situacao !== 'feito' && (
-                        <span className="tr-jiboia__etiqueta">{ROTULO_SITUACAO[situacao]}</span>
+                        <span className="tr-jiboia__etiqueta">{rotuloSituacao[situacao]}</span>
                       )}
                     </div>
                   )}
@@ -640,7 +652,7 @@ export default function Jiboia({
                     )}
                     <h3 className="tr-jiboia__nome">{mc.titulo}</h3>
                     {situacao !== 'feito' && !mc.logo && (
-                      <span className="tr-jiboia__etiqueta">{ROTULO_SITUACAO[situacao]}</span>
+                      <span className="tr-jiboia__etiqueta">{rotuloSituacao[situacao]}</span>
                     )}
                   </div>
                   {mc.subtitulo && <p className="tr-jiboia__subtitulo">{mc.subtitulo}</p>}
@@ -656,7 +668,7 @@ export default function Jiboia({
                     </dl>
                   )}
                   {mc.tags && mc.tags.length > 0 && (
-                    <ul className="tr-jiboia__tags" aria-label="Tecnologias e temas">
+                    <ul className="tr-jiboia__tags" aria-label={rotulos.tags}>
                       {mc.tags.map((tag) => (
                         <li key={tag}>{tag}</li>
                       ))}

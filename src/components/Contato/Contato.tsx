@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { CONTATOS, LINK_WHATSAPP, type TipoContato } from '../../data/contato'
+import { contatos, linkWhatsapp, type TipoContato } from '../../data/contato'
+import { useIdioma } from '../../i18n/idioma'
 import Apito from '../Apito/Apito'
 import TituloSecao from '../TituloSecao/TituloSecao'
 import styles from './Contato.module.css'
@@ -61,6 +62,7 @@ function Icone({ tipo, className }: { tipo: TipoContato; className?: string }) {
 function Copiar({ valor }: { valor: string }) {
   const [feito, setFeito] = useState(false)
   const timer = useRef(0)
+  const { t } = useIdioma()
   useEffect(() => () => clearTimeout(timer.current), [])
 
   const copiar = async () => {
@@ -79,9 +81,9 @@ function Copiar({ valor }: { valor: string }) {
       type="button"
       className={`${styles.copiar} ${feito ? styles.copiado : ''}`}
       onClick={copiar}
-      aria-label={feito ? 'E-mail copiado' : `Copiar ${valor}`}
+      aria-label={feito ? t('E-mail copiado', 'E-mail copied') : t(`Copiar ${valor}`, `Copy ${valor}`)}
     >
-      <span aria-live="polite">{feito ? 'Copiado ✓' : 'Copiar'}</span>
+      <span aria-live="polite">{feito ? t('Copiado ✓', 'Copied ✓') : t('Copiar', 'Copy')}</span>
     </button>
   )
 }
@@ -92,30 +94,44 @@ function Copiar({ valor }: { valor: string }) {
   currículo e cidade). Sem formulário: o WhatsApp já é o canal.
 */
 function Contato() {
+  const { idioma, t } = useIdioma()
   return (
     <section className={styles.contato} id="contato" aria-labelledby="titulo-contato">
       <div className={styles.container}>
         <div className={styles.convite}>
-          <TituloSecao id="titulo-contato" texto="Vamos" destaque="conversar?" />
+          <TituloSecao id="titulo-contato" texto={t('Vamos', "Let's")} destaque={t('conversar?', 'talk?')} />
           <p className={styles.texto} data-revelar style={atraso(250)}>
-            Moro em <strong>Macatuba, SP</strong>. Me chama para falar de vaga, de um projeto ou só para trocar
-            uma ideia.
+            {t(
+              <>
+                Moro em <strong>Macatuba, SP</strong>. Me chama para falar de vaga, de um projeto ou só para trocar
+                uma ideia.
+              </>,
+              <>
+                I live in <strong>Macatuba, SP, Brazil</strong>. Reach out to talk about a job, a project or just to
+                chat.
+              </>,
+            )}
           </p>
 
           <div className={styles.acao} data-revelar style={atraso(400)}>
-            <Apito className={styles.botao} href={LINK_WHATSAPP} variante="roxo" som="já vou!" alcance={90}>
+            <Apito className={styles.botao} href={linkWhatsapp(idioma)} variante="roxo" som={t('já vou!', 'on my way!')} alcance={90}>
               <Icone tipo="whatsapp" className={styles.iconeBotao} />
-              Me chama no WhatsApp
+              {t('Me chama no WhatsApp', 'Message me on WhatsApp')}
               <span className={styles.seta} aria-hidden="true">
                 →
               </span>
             </Apito>
-            <p className={styles.dica}>Abre o WhatsApp com uma mensagem pronta, é só enviar.</p>
+            <p className={styles.dica}>
+              {t(
+                'Abre o WhatsApp com uma mensagem pronta, é só enviar.',
+                'Opens WhatsApp with a ready-made message, just hit send.',
+              )}
+            </p>
           </div>
         </div>
 
         <ul className={styles.lista}>
-          {CONTATOS.map((c, i) => {
+          {contatos(idioma).map((c, i) => {
             const externo = /^https?:/.test(c.href)
             return (
               <li key={c.tipo} className={styles.item} data-revelar style={atraso(200 + i * 80)}>

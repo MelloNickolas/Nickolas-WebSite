@@ -2,13 +2,14 @@ import printTarefa360 from '../../assets/images/projects/tarefa360.webp'
 import printVortex from '../../assets/images/projects/vortex-solo.webp'
 import type { CSSProperties } from 'react'
 import printZero14 from '../../assets/images/projects/zero14.webp'
+import { useIdioma, type Texto } from '../../i18n/idioma'
 import { aoMoverInclinar, aoSairInclinar } from '../../utils/inclinar'
 import TituloSecao from '../TituloSecao/TituloSecao'
 import styles from './Projetos.module.css'
 
 type Projeto = {
   nome: string
-  tipo: string
+  tipo: Texto
   stack: string
   imagem: string
   posicaoImagem: string // qual parte do print aparece quando o card corta a imagem
@@ -20,7 +21,7 @@ type Projeto = {
 const projetos: Projeto[] = [
   {
     nome: 'Grupo Zero 14',
-    tipo: 'Site + painel admin · Cliente real',
+    tipo: { pt: 'Site + painel admin · Cliente real', en: 'Website + admin panel · Real client' },
     stack: 'React · .NET 9 · PostgreSQL',
     imagem: printZero14,
     posicaoImagem: 'center top',
@@ -29,7 +30,7 @@ const projetos: Projeto[] = [
   },
   {
     nome: 'Vortex',
-    tipo: 'Gestão comercial com IA · Projeto solo',
+    tipo: { pt: 'Gestão comercial com IA · Projeto solo', en: 'Sales management with AI · Solo project' },
     stack: '.NET 9 · React 19 · SQL Server',
     imagem: printVortex,
     posicaoImagem: 'left top',
@@ -38,7 +39,7 @@ const projetos: Projeto[] = [
   },
   {
     nome: 'Tarefa360',
-    tipo: 'Gestão de tarefas com Scrum · Time de 5',
+    tipo: { pt: 'Gestão de tarefas com Scrum · Time de 5', en: 'Scrum task management · Team of 5' },
     stack: 'API .NET · Dapper · JWT + 2FA',
     imagem: printTarefa360,
     posicaoImagem: 'center',
@@ -56,17 +57,18 @@ function Seta() {
 }
 
 function Projetos() {
+  const { t, tr } = useIdioma()
   return (
     <section className={styles.projetos} id="projetos" aria-labelledby="titulo-projetos">
       <div className={styles.container}>
         <header className={styles.topo}>
-          <TituloSecao id="titulo-projetos" texto="Projetos em" destaque="destaque" />
+          <TituloSecao id="titulo-projetos" texto={t('Projetos em', 'Featured')} destaque={t('destaque', 'projects')} />
           <a
             className={styles.verTodos}
             data-revelar
             style={{ '--atraso': '500ms' } as CSSProperties}
             href={`${import.meta.env.BASE_URL}projetos/`}>
-            Ver todos os projetos
+            {t('Ver todos os projetos', 'See all projects')}
             <Seta />
           </a>
         </header>
@@ -90,7 +92,7 @@ function Projetos() {
                 <div className={styles.imagem}>
                   <img
                     src={projeto.imagem}
-                    alt={`Tela do projeto ${projeto.nome}`}
+                    alt={t(`Tela do projeto ${projeto.nome}`, `Screenshot of ${projeto.nome}`)}
                     loading="lazy"
                     width={1600}
                     height={788}
@@ -104,11 +106,11 @@ function Projetos() {
                   </span>
                   <div className={styles.textos}>
                     <h3 className={styles.nome}>{projeto.nome}</h3>
-                    <p className={styles.tipo}>{projeto.tipo}</p>
+                    <p className={styles.tipo}>{tr(projeto.tipo)}</p>
                     <p className={styles.stack}>{projeto.stack}</p>
                   </div>
                   <span className={styles.acao}>
-                    {projeto.noAr ? 'Ver site' : 'Ver código'}
+                    {projeto.noAr ? t('Ver site', 'Visit site') : t('Ver código', 'View code')}
                     <Seta />
                   </span>
                 </div>

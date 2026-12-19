@@ -66,8 +66,47 @@
   text-decoration: none;
 }
 
-.github {
+/* lado direito da barra: PT | EN e o GitHub */
+.direita {
+  display: flex;
+  align-items: center;
   justify-self: end;
+  gap: 1rem;
+}
+
+.idioma {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: max(var(--fonte-minima), calc(0.85rem * var(--escala-fonte)));
+  color: var(--cor-texto-suave);
+}
+
+.idioma button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.idioma button:hover,
+.idioma button[aria-pressed='true'] {
+  color: var(--cor-texto);
+}
+
+.idioma button:focus-visible {
+  outline: 2px solid var(--cor-magenta);
+  outline-offset: 2px;
+}
+
+.github {
   padding: 0 1rem;
   border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: 999px;
@@ -1234,4 +1273,15 @@
 .chamadaReadme:focus-visible {
   outline: 2px solid var(--cor-magenta);
   outline-offset: 2px;
+}
+
+/* com o site em inglês, o README continua em português: um aviso discreto em cima */
+.avisoIdioma {
+  margin: 0;
+  padding: 0.55rem 0.85rem;
+  border-left: 2px solid var(--cor-magenta);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: rgb(214 51 255 / 0.06);
+  font-size: max(var(--fonte-minima), calc(0.82rem * var(--escala-fonte)));
+  color: var(--cor-texto-suave);
 }
