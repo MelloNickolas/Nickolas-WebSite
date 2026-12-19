@@ -38,7 +38,7 @@ export function linhasDoTempo(idioma: Idioma) {
         rotulo: t('Fundação', 'Founded'),
         numeros: [
           { valor: '100+', rotulo: t('clientes de design', 'design clients') },
-          { valor: '3', rotulo: t('sites entregues', 'websites delivered') },
+          { valor: '4', rotulo: t('sites entregues', 'websites delivered') },
           { valor: '1', rotulo: t('pessoa no time: eu', 'person on the team: me') },
         ],
       },
